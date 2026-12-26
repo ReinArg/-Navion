@@ -984,3 +984,94 @@ footer {
         animation-duration: 0.01ms !important;
     }
 }
+
+/* ===== ИСПРАВЛЕНИЯ ТЕКУЩЕГО ДИЗАЙНА ===== */
+
+/* Более выраженный оранжевый градиент */
+body::before {
+    height: 850px;
+    opacity: 1;
+    background-image:
+        radial-gradient(2px 2px at 8% 12%, white 99%, transparent),
+        radial-gradient(1px 1px at 18% 28%, white 99%, transparent),
+        radial-gradient(2px 2px at 31% 8%, white 99%, transparent),
+        radial-gradient(1px 1px at 44% 22%, white 99%, transparent),
+        radial-gradient(2px 2px at 58% 14%, white 99%, transparent),
+        radial-gradient(1px 1px at 72% 31%, white 99%, transparent),
+        radial-gradient(2px 2px at 85% 10%, white 99%, transparent),
+        radial-gradient(1px 1px at 94% 25%, white 99%, transparent),
+        radial-gradient(1px 1px at 13% 48%, white 99%, transparent),
+        radial-gradient(2px 2px at 38% 43%, white 99%, transparent),
+        radial-gradient(1px 1px at 66% 50%, white 99%, transparent),
+        radial-gradient(2px 2px at 89% 45%, white 99%, transparent),
+        linear-gradient(
+            to bottom,
+            #e58b68 0%,
+            #c77b79 17%,
+            #8c6684 38%,
+            #515879 62%,
+            #252e50 82%,
+            #101522 100%
+        );
+    background-repeat: no-repeat;
+    background-size: 100% 850px;
+}
+
+/* Шапка не должна перекрывать градиент */
+.site-header {
+    background: rgba(16, 21, 34, 0.62);
+    border-bottom: 1px solid rgba(230, 177, 142, 0.2);
+}
+
+/* Правильное расположение досье */
+.profile {
+    display: grid;
+    grid-template-columns: minmax(220px, 310px) minmax(0, 1fr);
+    align-items: start;
+    gap: 38px;
+}
+
+.profile-sidebar {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.profile-sidebar .profile-portrait {
+    width: 100%;
+    margin: 0;
+}
+
+.profile-content {
+    min-width: 0;
+    width: 100%;
+}
+
+.profile-block {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Плеер в колонке портрета */
+.profile-sidebar .character-music {
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+    .profile {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .profile-sidebar {
+        width: min(100%, 330px);
+        margin: 0 auto;
+    }
+
+    .profile-sidebar .profile-portrait {
+        width: 100%;
+    }
+}
