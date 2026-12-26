@@ -1116,3 +1116,59 @@ body::before {
 .music-volume-slider {
     width: 75px;
 }
+
+/* Музыкальный плеер — оформление полос */
+
+.music-progress,
+.music-volume-slider {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 3px;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    background: rgba(212, 175, 100, 0.2);
+    cursor: pointer;
+}
+
+/* Заполнение полосы прогресса */
+.music-progress {
+    background: linear-gradient(
+        to right,
+        #d4af64 0%,
+        #d4af64 var(--progress, 0%),
+        rgba(212, 175, 100, 0.2) var(--progress, 0%),
+        rgba(212, 175, 100, 0.2) 100%
+    );
+}
+
+/* Круглый золотистый ползунок */
+.music-progress::-webkit-slider-thumb,
+.music-volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e2c17e;
+    border: 1px solid #f0d99e;
+    box-shadow: 0 0 7px rgba(212, 175, 100, 0.45);
+}
+
+.music-progress::-moz-range-thumb,
+.music-volume-slider::-moz-range-thumb {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #e2c17e;
+    border: 1px solid #f0d99e;
+    box-shadow: 0 0 7px rgba(212, 175, 100, 0.45);
+}
+
+/* Убираем стандартную рамку Firefox */
+.music-progress::-moz-range-track,
+.music-volume-slider::-moz-range-track {
+    height: 3px;
+    border-radius: 10px;
+    background: rgba(212, 175, 100, 0.2);
+}
