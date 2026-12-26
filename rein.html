@@ -89,17 +89,45 @@ document.querySelectorAll(".character-music").forEach(player => {
              src="images/rein.png"
              alt="Рейн">
 
-        <div class="character-music">
-            <div class="character-music-title">
-                Название композиции
-            </div>
+       <div class="character-music">
 
-            <audio controls preload="metadata">
-        <source src="music/rein-theme.m4a" type="audio/mp4">
-    </audio>
-</div>
+    <div class="music-header">
+        <span class="music-label">МУЗЫКАЛЬНАЯ ТЕМА</span>
+        <span class="music-name">Rain — Theme</span>
+    </div>
+
+    <div class="music-controls">
+        <button class="music-play" aria-label="Воспроизвести">▶</button>
+
+        <div class="music-progress-area">
+            <input class="music-progress"
+                   type="range"
+                   min="0"
+                   max="100"
+                   value="0">
+
+            <div class="music-time">
+                <span class="music-current">0:00</span>
+                <span class="music-duration">0:00</span>
+            </div>
         </div>
     </div>
+
+    <div class="music-volume">
+        <span>VOL</span>
+        <input class="music-volume-slider"
+               type="range"
+               min="0"
+               max="1"
+               step="0.01"
+               value="0.7">
+    </div>
+
+    <audio class="character-audio" preload="metadata">
+        <source src="music/rein-theme.mp3" type="audio/mpeg">
+    </audio>
+
+</div>
 
     <div class="profile-content">
 
