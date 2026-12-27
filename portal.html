@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Навигационный узел — Архив Навиона</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(205, 119, 72, 0.18), transparent 55%),
+                #101116;
+            color: #e8e2d8;
+            font-family: Arial, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .portal-header {
+            padding: 24px 7%;
+            border-bottom: 1px solid rgba(212, 175, 120, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .portal-logo {
+            color: #d7b58b;
+            font-family: Georgia, serif;
+            font-size: 19px;
+            letter-spacing: 2px;
+        }
+
+        .portal-back {
+            color: #aaa39a;
+            font-size: 14px;
+        }
+
+        .portal-back:hover {
+            color: #e8c49b;
+        }
+
+        .portal-main {
+            width: min(1100px, 88%);
+            margin: 100px auto;
+        }
+
+        .portal-heading {
+            margin-bottom: 65px;
+            text-align: center;
+        }
+
+        .portal-heading span {
+            color: #c58c69;
+            font-size: 12px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .portal-heading h1 {
+            margin: 20px 0;
+            font-family: Georgia, serif;
+            font-size: clamp(35px, 6vw, 58px);
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+
+        .portal-heading p {
+            color: #aaa9ad;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .portal-card {
+            min-height: 175px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                135deg,
+                rgba(49, 39, 39, 0.85),
+                rgba(25, 27, 35, 0.95)
+            );
+            border: 1px solid rgba(201, 155, 112, 0.2);
+            transition: 0.25s ease;
+        }
+
+        .portal-card:hover {
+            border-color: rgba(220, 166, 112, 0.65);
+            background: linear-gradient(
+                135deg,
+                rgba(68, 46, 39, 0.9),
+                rgba(30, 30, 39, 0.98)
+            );
+            transform: translateY(-4px);
+        }
+
+        .portal-card small {
+            color: #c58c69;
+            letter-spacing: 3px;
+            font-size: 11px;
+        }
+
+        .portal-card h2 {
+            margin: 17px 0 10px;
+            font-family: Georgia, serif;
+            font-size: 25px;
+            font-weight: normal;
+        }
+
+        .portal-card p {
+            max-width: 380px;
+            color: #aaa9ad;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .portal-footer {
+            margin-top: 100px;
+            padding: 25px;
+            border-top: 1px solid rgba(212, 175, 120, 0.15);
+            color: #777780;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 650px) {
+            .portal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portal-main {
+                margin: 65px auto;
+            }
+
+            .portal-heading {
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="portal-header">
+    <a href="index.html" class="portal-logo">NAVION</a>
+    <a href="index.html" class="portal-back">← Вернуться в архив</a>
+</header>
+
+<main class="portal-main">
+
+    <div class="portal-heading">
+        <span>Дополнительный интерфейс</span>
+        <h1>Навигационный узел</h1>
+        <p>
+            Пространство для исследования, навигации
+            и взаимодействия с архивом Навиона.
+        </p>
+    </div>
+
+    <div class="portal-grid">
+
+        <a href="index.html#characters" class="portal-card">
+            <small>01 / PERSONS</small>
+            <h2>Персонажи</h2>
+            <p>Досье, биографии и сведения о жителях мира.</p>
+        </a>
+
+        <a href="index.html#history" class="portal-card">
+            <small>02 / HISTORY</small>
+            <h2>История</h2>
+            <p>Эпохи, события и исторические периоды.</p>
+        </a>
+
+        <a href="index.html#world" class="portal-card">
+            <small>03 / WORLD</small>
+            <h2>Мироустройство</h2>
+            <p>Законы, фундаментальные концепции и устройство мира.</p>
+        </a>
+
+        <a href="library.html" class="portal-card">
+            <small>04 / LIBRARY</small>
+            <h2>Библиотека</h2>
+            <p>Материалы, тексты и дополнительные записи.</p>
+        </a>
+
+    </div>
+
+</main>
+
+<footer class="portal-footer">
+    NAVION ARCHIVE · ADDITIONAL INTERFACE
+</footer>
+
+</body>
+</html>
