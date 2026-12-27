@@ -1426,3 +1426,40 @@ details.spoiler[open] > .spoiler-content {
         opacity: .5;
     }
 }
+
+/* Функциональное кольцо */
+.hero::after {
+    content: none;
+}
+
+.hero .hero-portal-link {
+    position: absolute;
+    top: 50%;
+    right: 10%;
+    z-index: 2;
+
+    width: 230px;
+    height: 230px;
+
+    display: block;
+    transform: translateY(-50%);
+
+    border: 1px solid rgba(180, 154, 104, 0.14);
+    border-radius: 50%;
+
+    background: transparent;
+
+    box-shadow:
+        0 0 0 24px rgba(180, 154, 104, 0.025),
+        0 0 0 48px rgba(180, 154, 104, 0.02);
+
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .hero .hero-portal-link {
+        right: -100px;
+        opacity: 0.5;
+    }
+}
