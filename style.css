@@ -1415,3 +1415,23 @@ details.spoiler[open] > .spoiler-content {
     border-left-color: var(--accent-light) !important;
     box-shadow: 0 0 14px rgba(212, 175, 100, 0.12) !important;
 }
+
+/* Исправление положения содержимого главного экрана */
+section.hero {
+    box-sizing: border-box;
+    padding-left: max(7%, calc((100% - var(--content-width)) / 2)) !important;
+    padding-right: max(7%, calc((100% - var(--content-width)) / 2)) !important;
+}
+
+section.hero h1,
+section.hero p {
+    margin-left: 0;
+}
+
+/* Мобильная версия */
+@media (max-width: 700px) {
+    section.hero {
+        padding-left: 7% !important;
+        padding-right: 7% !important;
+    }
+}
