@@ -6,6 +6,7 @@
     <title>Досье — Сения</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <a href="index.html" class="back-arrow" aria-label="Вернуться на главную">
@@ -14,6 +15,7 @@
 
 <header class="site-header">
     <a class="logo" href="index.html">Архив Навиона</a>
+
     <nav class="site-nav">
         <a href="index.html">Главная</a>
         <a href="index.html#characters">Персонажи</a>
@@ -22,12 +24,83 @@
 </header>
 
 <main>
+
     <h1 class="page-heading">Сения Диольсор</h1>
 
     <div class="profile">
-        <img class="profile-portrait" src="images/senia.png" alt="Сения">
 
+        <!-- ЛЕВАЯ КОЛОНКА -->
+        <aside class="profile-sidebar">
+
+            <img
+                class="profile-portrait"
+                src="images/senia.png"
+                alt="Сения Диольсор"
+            >
+
+            <!-- Музыкальный плеер -->
+            <div class="character-music">
+
+                <div class="music-header">
+                    <span class="music-label">МУЗЫКАЛЬНАЯ ТЕМА</span>
+                    <span class="music-name">Senia — Theme</span>
+                </div>
+
+                <div class="music-controls">
+
+                    <button
+                        class="music-play"
+                        type="button"
+                        aria-label="Воспроизвести"
+                    >▶</button>
+
+                    <div class="music-progress-area">
+
+                        <input
+                            class="music-progress"
+                            type="range"
+                            min="0"
+                            max="100"
+                            value="0"
+                            aria-label="Позиция воспроизведения"
+                        >
+
+                        <div class="music-time">
+                            <span class="music-current">0:00</span>
+                            <span class="music-duration">0:00</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="music-volume">
+                    <span>VOL</span>
+
+                    <input
+                        class="music-volume-slider"
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="0.7"
+                        aria-label="Громкость"
+                    >
+                </div>
+
+                <audio class="character-audio" preload="metadata">
+                    <source src="music/senia-theme.m4a" type="audio/mp4">
+                </audio>
+
+            </div>
+            <!-- Конец музыкального плеера -->
+
+        </aside>
+        <!-- КОНЕЦ ЛЕВОЙ КОЛОНКИ -->
+
+
+        <!-- ПРАВАЯ КОЛОНКА -->
         <div class="profile-content">
+
             <section class="profile-block">
                 <h2>Общая информация</h2>
                 <p>Здесь находится биография персонажа.</p>
@@ -38,12 +111,113 @@
                 <p>Здесь описываются способности.</p>
             </section>
 
+            <!-- Скрытая информация -->
+            <details class="spoiler">
+                <summary>Спойлер</summary>
+
+                <div class="spoiler-content">
+                    Дочь генерала Священной Империи Эльвира Эвена
+                </div>
+            </details>
+
+        </div>
+        <!-- КОНЕЦ ПРАВОЙ КОЛОНКИ -->
+
     </div>
+    <!-- КОНЕЦ PROFILE -->
+
 </main>
 
 <footer>
     Авторская вселенная · Все права принадлежат автору
 </footer>
 
+
+<!-- ФУНКЦИОНАЛ МУЗЫКАЛЬНОГО ПЛЕЕРА -->
+<script>
+document.querySelectorAll(".character-music").forEach(player => {
+
+    const audio = player.querySelector(".character-audio");
+    const play = player.querySelector(".music-play");
+    const progress = player.querySelector(".music-progress");
+    const current = player.querySelector(".music-current");
+    const duration = player.querySelector(".music-duration");
+    const volume = player.querySelector(".music-volume-slider");
+
+    if (!audio || !play || !progress || !current || !duration || !volume) {
+        return;
+    }
+
+    function formatTime(seconds) {
+        if (!Number.isFinite(seconds)) return "0:00";
+
+        const minutes = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+
+        return `${minutes}:${String(secs).padStart(2, "0")}`;
+    }
+
+    play.addEventListener("click", () => {
+        if (audio.paused) {
+            audio.play().catch(error => {
+                console.error("Не удалось воспроизвести аудио:", error);
+            });
+        } else {
+            audio.pause();
+        }
+    });
+
+    audio.addEventListener("play", () => {
+        play.textContent = "Ⅱ";
+        play.setAttribute("aria-label", "Пауза");
+    });
+
+    audio.addEventListener("pause", () => {
+        play.textContent = "▶";
+        play.setAttribute("aria-label", "Воспроизвести");
+    });
+
+    audio.addEventListener("loadedmetadata", () => {
+        duration.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener("timeupdate", () => {
+        if (Number.isFinite(audio.duration)) {
+            progress.value = (audio.currentTime / audio.duration) * 100;
+
+            progress.style.setProperty(
+                "--progress",
+                progress.value + "%"
+            );
+
+            current.textContent = formatTime(audio.currentTime);
+        }
+    });
+
+    progress.addEventListener("input", () => {
+        if (Number.isFinite(audio.duration)) {
+            audio.currentTime = (progress.value / 100) * audio.duration;
+        }
+    });
+
+    volume.addEventListener("input", () => {
+        audio.volume = Number(volume.value);
+    });
+
+    audio.volume = Number(volume.value);
+
+    audio.addEventListener("ended", () => {
+        play.textContent = "▶";
+        play.setAttribute("aria-label", "Воспроизвести");
+
+        progress.value = 0;
+        progress.style.setProperty("--progress", "0%");
+        current.textContent = "0:00";
+    });
+
+});
+</script>
+
 </body>
 </html>
+
