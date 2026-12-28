@@ -162,5 +162,23 @@
 <footer>
     Авторская вселенная · Все права принадлежат автору
 </footer>
+
+    <script>
+const authorSpark = document.querySelector(".author-spark");
+
+let authorTimer = null;
+
+authorSpark.addEventListener("pointerenter", () => {
+    authorTimer = setTimeout(() => {
+        authorSpark.classList.add("is-visible");
+    }, 120000);
+});
+
+authorSpark.addEventListener("pointerleave", () => {
+    clearTimeout(authorTimer);
+    authorTimer = null;
+    authorSpark.classList.remove("is-visible");
+});
+</script>
 </body>
 </html>
