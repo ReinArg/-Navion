@@ -425,6 +425,13 @@ function closeAuthorWorld() {
         diskReturnTimer = setTimeout(() => {
             restoreAuthorDisk();
             authorSpark.classList.remove("is-visible");
+
+            // При следующем открытии снова показываем форму входа.
+            document.getElementById("authorDashboard").hidden = true;
+            document.getElementById("authorLoginView").hidden = false;
+            document.getElementById("authorPassword").value = "";
+            loginMessage.textContent = "";
+
             opening = false;
         }, 1000);
     }, 1600);
