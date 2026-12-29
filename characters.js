@@ -125,7 +125,16 @@ function initializeCharacterEditor() {
         activeId=person.id;
         fields.forEach(key=>{form.elements[key].value=person[key]||"";});
         select.value=person.id;
-        updatePortraitPreview(person.portrait||"");
+        const pendingPortrait=mediaFiles.get(person.portrait);
+        if(pendingPortrait) {
+            if(portraitPreviewUrl) URL.revokeObjectURL(portraitPreviewUrl);
+            portraitPreviewUrl=URL.createObjectURL(pendingPortrait);
+            updatePortraitPreview(portraitPreviewUrl);
+        } else {
+            if(portraitPreviewUrl) URL.revokeObjectURL(portraitPreviewUrl);
+            portraitPreviewUrl=null;
+            updatePortraitPreview(person.portrait||"");
+        }
         const musicName=$("#characterMusicFileName");
         if(musicName) musicName.textContent=person.music ? person.music.split("/").pop() : "Добавить музыку";
     }
