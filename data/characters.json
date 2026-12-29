@@ -117,16 +117,16 @@
     "spoiler": ""
   },
   {
-    "id": "new-character-1798571977447",
-    "name": "Новый персонаж",
-    "displayName": "Новый персонаж",
-    "description": "",
-    "page": "character.html?id=new-character-1798571977447",
+    "id": "apostat-kvisling",
+    "name": "Апостат Квислинг",
+    "displayName": "Апостат",
+    "description": "Король третьей эпохи",
+    "page": "character.html?id=apostat-kvisling",
     "portrait": "",
     "musicTitle": "",
     "music": "",
     "info": "",
     "abilities": "",
-    "spoiler": ""
+    "spoiler": "Пошёл против пробудившегося божества, но пал велением старости"
   }
 ]
