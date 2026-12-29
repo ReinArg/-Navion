@@ -133,7 +133,7 @@ function initializeCharacterEditor() {
             person.id=slug;
             person.page="character.html?id="+encodeURIComponent(slug);
         }
-        try{localStorage.setItem(STORAGE_KEY,JSON.stringify(characters));status.textContent="Сохранено локально. Для публикации экспортируйте JSON и медиафайлы."; }
+        try{localStorage.setItem(STORAGE_KEY,JSON.stringify(characters));status.textContent="Сохранено локально. Для отправки изменений на сайт нажмите «Опубликовать на сайте»."; }
         catch(error){status.textContent="Не удалось сохранить: возможно, переполнено хранилище браузера.";}
         activeId=person.id; refreshList(); renderPublicCards();
     });
@@ -142,15 +142,8 @@ function initializeCharacterEditor() {
             const file=event.target.files[0]; if(!file)return;
             form.elements[key].value=folder+file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
             mediaFiles.set(form.elements[key].value,file);
-            status.textContent="Файл выбран: "+file.name+". Он будет скачан отдельно при экспорте.";
+            status.textContent="Файл выбран: "+file.name+". Он будет отправлен вместе с публикацией.";
         });
-    });
-    $("#characterExport").addEventListener("click",()=>{
-        fields.forEach(key=>{const p=characters.find(item=>item.id===activeId);if(p)p[key]=form.elements[key].value.trim();});
-        const blob=new Blob([JSON.stringify(characters,null,2)],{type:"application/json;charset=utf-8"});
-        downloadBlob(blob,"characters.json");
-        mediaFiles.forEach((file)=>downloadBlob(file,file.name));
-        status.textContent="Экспорт запущен. Загрузите characters.json в папку data/, а медиафайлы — в images/ и music/.";
     });
     refreshList();
 
@@ -187,11 +180,6 @@ function initializeCharacterEditor() {
             publisherStatus.textContent="Ошибка публикации: "+error.message;
         }finally{publisherSubmit.disabled=false;}
     });
-}
-function downloadBlob(blob,name){
-    const url=URL.createObjectURL(blob),a=document.createElement("a");
-    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 loadCharacters();
 })();
