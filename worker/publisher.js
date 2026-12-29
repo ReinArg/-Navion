@@ -1,0 +1,112 @@
+const encoder = new TextEncoder();
+const utf8 = value => encoder.encode(value);
+const json = (data, status=200, headers={}) => new Response(JSON.stringify(data), {
+  status, headers: { "content-type": "application/json; charset=utf-8", ...headers }
+});
+
+async function hmac(secret, value) {
+  const key = await crypto.subtle.importKey("raw", utf8(secret), {name:"HMAC",hash:"SHA-256"}, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, utf8(value));
+  return [...new Uint8Array(sig)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+async function sessionCookie(env) {
+  const expires = String(Date.now() + 8 * 60 * 60 * 1000);
+  const signature = await hmac(env.SESSION_SECRET, expires);
+  return expires + "." + signature;
+}
+async function validSession(request, env) {
+  const cookie = request.headers.get("cookie") || "";
+  const match = cookie.match(/(?:^|; )navion_session=([^;]+)/);
+  if (!match) return false;
+  const [expires, signature] = match[1].split(".");
+  if (!expires || !signature || Number(expires) < Date.now()) return false;
+  return signature === await hmac(env.SESSION_SECRET, expires);
+}
+function cors(request, env) {
+  const origin = request.headers.get("Origin") || "";
+  if (origin !== env.ALLOWED_ORIGIN) return {};
+  return {
+    "access-control-allow-origin": origin,
+    "access-control-allow-credentials": "true",
+    "access-control-allow-methods": "GET,POST,OPTIONS",
+    "access-control-allow-headers": "content-type",
+    "vary": "Origin"
+  };
+}
+async function githubPut(env, path, bytes, message, contentType="application/octet-stream") {
+  const api = "https://api.github.com/repos/" + env.GITHUB_OWNER + "/" + env.GITHUB_REPO + "/contents/" + path;
+  const current = await fetch(api + "?ref=" + encodeURIComponent(env.GITHUB_BRANCH || "main"), {
+    headers: { authorization: "Bearer " + env.GITHUB_TOKEN, accept: "application/vnd.github+json", "x-github-api-version":"2022-11-28" }
+  });
+  let sha;
+  if (current.ok) sha = (await current.json()).sha;
+  else if (current.status !== 404) throw new Error("GitHub read failed for " + path + ": " + current.status);
+  const body = {
+    message,
+    content: bytesToBase64(bytes),
+    branch: env.GITHUB_BRANCH || "main"
+  };
+  if (sha) body.sha = sha;
+  const saved = await fetch(api, {
+    method:"PUT",
+    headers: {
+      authorization:"Bearer " + env.GITHUB_TOKEN,
+      accept:"application/vnd.github+json",
+      "content-type":"application/json",
+      "x-github-api-version":"2022-11-28"
+    },
+    body:JSON.stringify(body)
+  });
+  if (!saved.ok) throw new Error("GitHub write failed for " + path + ": " + saved.status + " " + (await saved.text()).slice(0,300));
+}
+function bytesToBase64(bytes) {
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i=0;i<bytes.length;i+=chunk) binary += String.fromCharCode(...bytes.subarray(i,i+chunk));
+  return btoa(binary);
+}
+function validPath(path) {
+  return typeof path === "string" && (/^images\/[a-zA-Z0-9._-]+$/.test(path) || /^music\/[a-zA-Z0-9._-]+$/.test(path));
+}
+export default {
+  async fetch(request, env) {
+    const headers = cors(request, env);
+    if (request.method === "OPTIONS") return new Response(null, {status:204,headers});
+    const url = new URL(request.url);
+    if (url.pathname === "/health" && request.method === "GET") return json({ok:true,service:"navion-character-publisher"},200,headers);
+    if (url.pathname === "/login" && request.method === "POST") {
+      const body = await request.json().catch(()=>({}));
+      if (typeof body.password !== "string" || body.password !== env.ADMIN_PASSWORD) return json({ok:false,error:"Неверный пароль публикации."},401,headers);
+      const token = await sessionCookie(env);
+      return json({ok:true},200,{...headers,"set-cookie":"navion_session="+token+"; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=28800"});
+    }
+    if (url.pathname === "/logout" && request.method === "POST") {
+      return json({ok:true},200,{...headers,"set-cookie":"navion_session=; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=0"});
+    }
+    if (url.pathname !== "/publish" || request.method !== "POST") return json({error:"Not found"},404,headers);
+    if (!await validSession(request,env)) return json({error:"Требуется повторный вход для публикации."},401,headers);
+    const body = await request.json().catch(()=>null);
+    if (!body || !Array.isArray(body.characters) || !Array.isArray(body.media)) return json({error:"Некорректный пакет публикации."},400,headers);
+    if (body.characters.length > 300 || body.media.length > 12) return json({error:"Слишком много объектов в одной публикации."},413,headers);
+    const ids = new Set();
+    for (const p of body.characters) {
+      if (!p || !/^[a-z0-9-]{1,60}$/.test(p.id || "") || ids.has(p.id) || typeof p.name !== "string" || typeof p.page !== "string") {
+        return json({error:"Проверьте идентификаторы, имена и страницы персонажей."},400,headers);
+      }
+      ids.add(p.id);
+    }
+    try {
+      for (const item of body.media) {
+        if (!item || !validPath(item.path) || typeof item.base64 !== "string") return json({error:"Недопустимый путь медиафайла."},400,headers);
+        const raw = atob(item.base64);
+        if (raw.length > 6 * 1024 * 1024) return json({error:"Один медиафайл превышает лимит 6 МБ."},413,headers);
+        const bytes = Uint8Array.from(raw, c=>c.charCodeAt(0));
+        await githubPut(env,item.path,bytes,"Update character media: "+item.path);
+      }
+      await githubPut(env,"data/characters.json",utf8(JSON.stringify(body.characters,null,2)+"\n"),"Publish character cards");
+      return json({ok:true,published:body.characters.length,media:body.media.length},200,headers);
+    } catch (error) {
+      return json({error:String(error.message || error)},502,headers);
+    }
+  }
+};
