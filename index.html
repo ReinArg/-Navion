@@ -175,30 +175,59 @@
             ×
         </button>
 
-        <p class="author-subtitle">СКРЫТЫЙ РАЗДЕЛ</p>
+        <div id="authorLoginView">
+            <p class="author-subtitle">СКРЫТЫЙ РАЗДЕЛ</p>
+            <h2>Автор</h2>
+            <p class="author-description">
+                Доступ к внутренним функциям архива.
+            </p>
 
-        <h2>Автор</h2>
+            <form id="authorLoginForm">
+                <label for="authorPassword">Пароль доступа</label>
+                <input
+                    type="password"
+                    id="authorPassword"
+                    placeholder="Введите пароль"
+                    autocomplete="current-password"
+                    required
+                >
+                <button type="submit">Войти</button>
+                <p id="authorLoginMessage" role="status"></p>
+            </form>
+        </div>
 
-        <p class="author-description">
-            Доступ к внутренним функциям архива.
-        </p>
+        <div class="author-dashboard" id="authorDashboard" hidden>
+            <div class="author-dashboard-heading">
+                <p class="author-subtitle">ВНУТРЕННИЙ ДОСТУП</p>
+                <h2>Архив автора</h2>
+            </div>
 
-        <form id="authorLoginForm">
+            <nav class="author-dashboard-nav" aria-label="Разделы разработчика">
+                <button type="button" class="author-tab is-active" data-author-tab="diary">Дневник разработчика</button>
+                <button type="button" class="author-tab" data-author-tab="notes">Заметки разработчика</button>
+                <button type="button" class="author-tab" data-author-tab="plan">План</button>
+                <button type="button" class="author-tab" data-author-tab="plot">Структура сюжета</button>
+            </nav>
 
-            <label for="authorPassword">Пароль доступа</label>
-
-            <input
-                type="password"
-                id="authorPassword"
-                placeholder="Введите пароль"
-                autocomplete="current-password"
-            >
-
-            <button type="submit">Войти</button>
-
-            <p id="authorLoginMessage"></p>
-
-        </form>
+            <div class="author-dashboard-content">
+                <section class="author-tab-panel is-active" data-author-panel="diary">
+                    <h3>Дневник разработчика</h3>
+                    <p>Раздел подготовлен. Записи можно будет добавить отдельно.</p>
+                </section>
+                <section class="author-tab-panel" data-author-panel="notes" hidden>
+                    <h3>Заметки разработчика</h3>
+                    <p>Раздел подготовлен. Заметки можно будет добавить отдельно.</p>
+                </section>
+                <section class="author-tab-panel" data-author-panel="plan" hidden>
+                    <h3>План</h3>
+                    <p>Раздел подготовлен. Пункты плана можно будет добавить отдельно.</p>
+                </section>
+                <section class="author-tab-panel" data-author-panel="plot" hidden>
+                    <h3>Структура сюжета</h3>
+                    <p>Раздел подготовлен. Структуру сюжета можно будет добавить отдельно.</p>
+                </section>
+            </div>
+        </div>
 
     </section>
 </div>
@@ -410,12 +439,66 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
-// Пока проверка пароля не подключена
-loginForm.addEventListener("submit", (event) => {
+// Проверка пароля: сравниваем SHA-256, не храня пароль открытым текстом в HTML.
+const AUTHOR_PASSWORD_HASH =
+    "9cc91447980e742585bd4fc726050a876687fd60e285ef03f14d262126572a2d";
+
+async function sha256(value) {
+    const bytes = new TextEncoder().encode(value);
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+}
+
+loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    loginMessage.textContent =
-        "Проверка пароля пока не подключена.";
+    const passwordInput = document.getElementById("authorPassword");
+    const submitButton = loginForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    loginMessage.textContent = "Проверка доступа…";
+
+    try {
+        const enteredHash = await sha256(passwordInput.value);
+
+        if (enteredHash === AUTHOR_PASSWORD_HASH) {
+            document.getElementById("authorLoginView").hidden = true;
+            document.getElementById("authorDashboard").hidden = false;
+            loginMessage.textContent = "";
+            passwordInput.value = "";
+            activateAuthorTab("diary");
+        } else {
+            loginMessage.textContent = "Неверный пароль.";
+            passwordInput.select();
+        }
+    } catch (error) {
+        loginMessage.textContent =
+            "Не удалось проверить пароль в этом браузере.";
+    } finally {
+        submitButton.disabled = false;
+    }
+});
+
+// Переключение разделов авторского интерфейса.
+function activateAuthorTab(tabName) {
+    document.querySelectorAll(".author-tab").forEach((button) => {
+        const active = button.dataset.authorTab === tabName;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-selected", String(active));
+    });
+
+    document.querySelectorAll(".author-tab-panel").forEach((panel) => {
+        const active = panel.dataset.authorPanel === tabName;
+        panel.classList.toggle("is-active", active);
+        panel.hidden = !active;
+    });
+}
+
+document.querySelectorAll(".author-tab").forEach((button) => {
+    button.addEventListener("click", () => {
+        activateAuthorTab(button.dataset.authorTab);
+    });
 });
 </script>
 </body>
