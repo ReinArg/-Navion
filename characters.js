@@ -121,7 +121,8 @@ function initializeCharacterEditor() {
     }
     select.addEventListener("change",()=>populate(characters.find(p=>p.id===select.value)));
     $("#characterNew").addEventListener("click",()=>{
-        const newId="new-character-"+Date.now();\n        const person={id:newId,name:"Новый персонаж",description:"",page:"character.html?id="+encodeURIComponent(newId),portrait:"",musicTitle:"",music:"",info:"",abilities:"",spoiler:""};
+        const newId="new-character-"+Date.now();
+        const person={id:newId,name:"Новый персонаж",description:"",page:"character.html?id="+encodeURIComponent(newId),portrait:"",musicTitle:"",music:"",info:"",abilities:"",spoiler:""};
         characters.push(person); refreshList(); populate(person); status.textContent="Новая карта создана. Заполните поля и сохраните.";
     });
     form.addEventListener("submit",event=>{
