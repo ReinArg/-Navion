@@ -256,7 +256,7 @@ authorSpark.addEventListener("pointerenter", () => {
 
     authorTimer = setTimeout(() => {
 
-        // Через 2 минуты появляется золотая точка
+        // Через 20 секунд появляется золотая точка
         authorSpark.classList.add("is-visible");
 
         // Ещё через 25 секунд начинается переход
@@ -293,14 +293,16 @@ document.querySelector(".hero-portal-link").addEventListener(
 
 // Закрытие авторской среды
 function closeAuthorWorld() {
-    if (!opening) return;
+    if (!opening || authorWorld.classList.contains("is-closing")) return;
 
     clearTimeout(openingTimer);
 
     authorWorld.classList.remove("is-open");
+    authorWorld.classList.add("is-closing");
     document.body.classList.remove("author-world-active");
 
     setTimeout(() => {
+        authorWorld.classList.remove("is-closing");
         authorWorld.classList.remove("is-opening");
         authorWorld.classList.remove("is-preparing");
 

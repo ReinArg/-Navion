@@ -1517,7 +1517,7 @@ details.spoiler[open] > .spoiler-content {
 
     background: #87b9d4;
 
-    clip-path: circle(0 at calc(90% - 115px) 50%);
+    clip-path: circle(0 at 50% 50%);
 
     transition:
         opacity 1.6s ease,
@@ -1530,7 +1530,7 @@ details.spoiler[open] > .spoiler-content {
     transition-delay: 0s;
 }
 
-/* Раскрытие из центра золотой точки */
+/* Раскрытие начинается строго из центра экрана */
 
 .author-world.is-opening {
     animation: author-world-reveal 2.7s
@@ -1539,21 +1539,40 @@ details.spoiler[open] > .spoiler-content {
 
 @keyframes author-world-reveal {
     0% {
-        clip-path: circle(0 at calc(90% - 115px) 50%);
+        clip-path: circle(0 at 50% 50%);
     }
 
     100% {
-        clip-path: circle(150% at calc(90% - 115px) 50%);
+        clip-path: circle(150% at 50% 50%);
     }
 }
 
 .author-world.is-open {
-    clip-path: circle(150% at calc(90% - 115px) 50%);
+    clip-path: circle(150% at 50% 50%);
     opacity: 1;
     visibility: visible;
 }
 
-/* Золотая вспышка */
+/* Обратное закрытие — сжатие к центру */
+
+.author-world.is-closing {
+    visibility: visible;
+    opacity: 1;
+    animation: author-world-close 1.6s
+        cubic-bezier(.7, 0, .84, 0) forwards;
+}
+
+@keyframes author-world-close {
+    from {
+        clip-path: circle(150% at 50% 50%);
+    }
+
+    to {
+        clip-path: circle(0 at 50% 50%);
+    }
+}
+
+/* Золотая вспышка в центре */
 
 .author-world::before {
     content: "";
@@ -1566,7 +1585,7 @@ details.spoiler[open] > .spoiler-content {
     opacity: 0;
 
     background: radial-gradient(
-        circle at calc(90% - 115px) 50%,
+        circle at 50% 50%,
         #fff8df 0%,
         #ffe0a0 12%,
         rgba(255, 195, 94, .8) 28%,
@@ -1589,32 +1608,6 @@ details.spoiler[open] > .spoiler-content {
 
     100% {
         opacity: 0;
-    }
-}
-
-/* На телефонах точка находится ближе к правому краю */
-
-@media (max-width: 700px) {
-    .author-world {
-        clip-path: circle(0 at calc(100% - 15px) 50%);
-    }
-
-    .author-world.is-opening {
-        animation-name: author-world-reveal-mobile;
-    }
-
-    @keyframes author-world-reveal-mobile {
-        from {
-            clip-path: circle(0 at calc(100% - 15px) 50%);
-        }
-
-        to {
-            clip-path: circle(180% at calc(100% - 15px) 50%);
-        }
-    }
-
-    .author-world.is-open {
-        clip-path: circle(180% at calc(100% - 15px) 50%);
     }
 }
 
