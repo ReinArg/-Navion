@@ -32,7 +32,7 @@ function renderPublicCards() {
     container.innerHTML = characters.map(person => {
         const href = person.page || ("character.html?id=" + encodeURIComponent(person.id));
         return '<a href="' + escapeHtml(href) + '" class="card"><h3>' +
-            escapeHtml(person.name) + '</h3><p>' + escapeHtml(person.description) +
+            escapeHtml(person.displayName || person.name) + '</h3><p>' + escapeHtml(person.description) +
             '</p></a>';
     }).join("");
 }
@@ -107,7 +107,7 @@ function initializeCharacterEditor() {
     const publisherLogin=$(".publisher-login",publishBox);
     const publisherSubmit=$(".publisher-submit",publishBox);
     let publisherAuthenticated=false;
-    const fields=["name","description","page","portrait","musicTitle","music","info","abilities","spoiler"];
+    const fields=["name","displayName","description","page","portrait","musicTitle","music","info","abilities","spoiler"];
     let activeId=null;
     function populate(person) {
         activeId=person.id;
@@ -122,7 +122,7 @@ function initializeCharacterEditor() {
     select.addEventListener("change",()=>populate(characters.find(p=>p.id===select.value)));
     $("#characterNew").addEventListener("click",()=>{
         const newId="new-character-"+Date.now();
-        const person={id:newId,name:"Новый персонаж",description:"",page:"character.html?id="+encodeURIComponent(newId),portrait:"",musicTitle:"",music:"",info:"",abilities:"",spoiler:""};
+        const person={id:newId,name:"Новый персонаж",displayName:"Новый персонаж",description:"",page:"character.html?id="+encodeURIComponent(newId),portrait:"",musicTitle:"",music:"",info:"",abilities:"",spoiler:""};
         characters.push(person); refreshList(); populate(person); status.textContent="Новая карта создана. Заполните поля и сохраните.";
     });
     form.addEventListener("submit",event=>{
