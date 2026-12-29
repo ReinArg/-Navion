@@ -100,13 +100,10 @@ function initializeCharacterEditor() {
     const select=$("#characterSelect"), status=$("#characterEditorStatus");
     const publishBox=document.createElement("div");
     publishBox.className="character-editor-publisher";
-    publishBox.innerHTML='<label>Пароль публикации<input type="password" class="publisher-password" autocomplete="current-password" placeholder="Пароль Cloudflare Worker"></label><div class="character-editor-actions"><button type="button" class="character-editor-action publisher-login">Войти для публикации</button><button type="button" class="character-editor-action publisher-submit">Опубликовать на сайте</button></div><p class="publisher-status" role="status">Для публикации войдите с отдельным паролем Worker.</p>';
+    publishBox.innerHTML='<div class="character-editor-actions"><button type="button" class="character-editor-action publisher-submit">Опубликовать на сайте</button></div><p class="publisher-status" role="status">Войдите в авторскую панель, чтобы публиковать изменения.</p>';
     form.appendChild(publishBox);
-    const publisherPassword=$(".publisher-password",publishBox);
     const publisherStatus=$(".publisher-status",publishBox);
-    const publisherLogin=$(".publisher-login",publishBox);
     const publisherSubmit=$(".publisher-submit",publishBox);
-    let publisherAuthenticated=false;
     const fields=["name","displayName","description","page","portrait","musicTitle","music","info","abilities","spoiler"];
     let activeId=null;
     function populate(person) {
@@ -157,27 +154,6 @@ function initializeCharacterEditor() {
     });
     refreshList();
 
-    publisherLogin.addEventListener("click", async () => {
-        const password=publisherPassword.value;
-        if(!password){publisherStatus.textContent="Введите пароль публикации.";return;}
-        publisherLogin.disabled=true;
-        publisherStatus.textContent="Проверяем доступ…";
-        try{
-            const response=await fetch(PUBLISHER_URL+"/login",{
-                method:"POST",credentials:"include",
-                headers:{"content-type":"application/json"},
-                body:JSON.stringify({password})
-            });
-            const result=await response.json().catch(()=>({}));
-            if(!response.ok) throw new Error(result.error||("HTTP "+response.status));
-            publisherAuthenticated=true;
-            publisherPassword.value="";
-            publisherStatus.textContent="Доступ для публикации получен. Теперь можно публиковать карты.";
-        }catch(error){
-            publisherStatus.textContent="Не удалось войти: "+error.message;
-        }finally{publisherLogin.disabled=false;}
-    });
-
     async function fileAsBase64(file){
         return new Promise((resolve,reject)=>{
             const reader=new FileReader();
@@ -188,10 +164,7 @@ function initializeCharacterEditor() {
     }
 
     publisherSubmit.addEventListener("click", async () => {
-        if(!publisherAuthenticated){
-            publisherStatus.textContent="Сначала нажмите «Войти для публикации».";
-            return;
-        }
+        // Используем сессию, созданную при входе в авторскую панель.
         // Сохраняем текущую форму тем же способом, что и обычная кнопка.
         if(!form.reportValidity()) return;
         form.requestSubmit();
