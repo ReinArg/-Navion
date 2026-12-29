@@ -165,23 +165,9 @@
 
     <!-- Скрытая среда автора -->
 <div class="author-world" id="authorWorld" aria-hidden="true">
+    <div class="author-background" aria-hidden="true"></div>
 
-    <div class="author-sky"></div>
-
-    <div class="author-cloud cloud-one"></div>
-    <div class="author-cloud cloud-two"></div>
-    <div class="author-cloud cloud-three"></div>
-
-    <div class="author-mountains"></div>
-    <div class="author-hills"></div>
-
-    <div class="author-forest">
-        <span class="author-tree tree-one"></span>
-        <span class="author-tree tree-two"></span>
-        <span class="author-tree tree-three"></span>
-        <span class="author-tree tree-four"></span>
-        <span class="author-tree tree-five"></span>
-    </div>
+    
 
     <section class="author-panel">
 
@@ -220,6 +206,12 @@
    <script>
 const authorSpark = document.querySelector(".author-spark");
 const authorWorld = document.getElementById("authorWorld");
+
+// Загружаем иллюстрацию авторского мира до её показа.
+const authorBackgroundImage = new Image();
+authorBackgroundImage.onload = () => authorWorld.classList.add("has-author-background");
+authorBackgroundImage.src = "images/author-world.png";
+
 const closeButton = document.querySelector(".author-close");
 const loginForm = document.getElementById("authorLoginForm");
 const loginMessage = document.getElementById("authorLoginMessage");
@@ -272,7 +264,7 @@ authorSpark.addEventListener("pointerenter", () => {
             startAuthorTransition();
         }, 25000);
 
-    }, 120000);
+    }, 20000);
 });
 
 // Если курсор покидает центр до начала перехода

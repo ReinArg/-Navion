@@ -1618,193 +1618,6 @@ details.spoiler[open] > .spoiler-content {
     }
 }
 
-/* Небо */
-
-.author-sky {
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        180deg,
-        #64a9d8 0%,
-        #a4d3e8 45%,
-        #d5e7db 100%
-    );
-}
-
-/* Облака */
-
-.author-cloud {
-    position: absolute;
-    width: 270px;
-    height: 75px;
-
-    border-radius: 50%;
-
-    background: rgba(255,255,255,.72);
-
-    filter: blur(15px);
-
-    box-shadow:
-        35px 5px 35px rgba(255,255,255,.35),
-        -30px 8px 30px rgba(255,255,255,.3);
-
-    animation: author-cloud-drift 24s ease-in-out infinite alternate;
-}
-
-.cloud-one {
-    top: 12%;
-    left: 10%;
-}
-
-.cloud-two {
-    top: 27%;
-    right: 12%;
-    transform: scale(1.3);
-    animation-delay: -8s;
-}
-
-.cloud-three {
-    top: 6%;
-    left: 58%;
-    transform: scale(.8);
-    animation-delay: -14s;
-}
-
-@keyframes author-cloud-drift {
-    from {
-        margin-left: -15px;
-    }
-
-    to {
-        margin-left: 35px;
-    }
-}
-
-/* Горный горизонт */
-
-.author-mountains {
-    position: absolute;
-    left: -10%;
-    bottom: 20%;
-
-    width: 120%;
-    height: 48%;
-
-    background: linear-gradient(
-        145deg,
-        #b2c7c7,
-        #718d91 55%,
-        #526e70
-    );
-
-    clip-path: polygon(
-        0 100%,
-        0 65%,
-        13% 35%,
-        23% 60%,
-        39% 8%,
-        51% 52%,
-        65% 18%,
-        79% 57%,
-        91% 30%,
-        100% 65%,
-        100% 100%
-    );
-}
-
-/* Зелёные склоны */
-
-.author-hills {
-    position: absolute;
-    left: -10%;
-    bottom: -5%;
-
-    width: 120%;
-    height: 39%;
-
-    background: linear-gradient(
-        170deg,
-        #9bbd7e,
-        #56845a 70%,
-        #315c40
-    );
-
-    clip-path: polygon(
-        0 40%,
-        15% 20%,
-        31% 43%,
-        48% 12%,
-        67% 38%,
-        84% 17%,
-        100% 35%,
-        100% 100%,
-        0 100%
-    );
-}
-
-/* Лес */
-
-.author-forest {
-    position: absolute;
-    bottom: 7%;
-
-    width: 100%;
-    height: 30%;
-}
-
-.author-tree {
-    position: absolute;
-    bottom: 0;
-
-    width: 0;
-    height: 0;
-
-    border-left: 35px solid transparent;
-    border-right: 35px solid transparent;
-    border-bottom: 125px solid #315c42;
-
-    filter: drop-shadow(8px 5px 5px rgba(0,0,0,.15));
-}
-
-.author-tree::after {
-    content: "";
-
-    position: absolute;
-    top: 105px;
-    left: -5px;
-
-    width: 10px;
-    height: 35px;
-
-    background: #574638;
-}
-
-.tree-one {
-    left: 7%;
-    transform: scale(.9);
-}
-
-.tree-two {
-    left: 22%;
-    transform: scale(1.25);
-}
-
-.tree-three {
-    right: 18%;
-    transform: scale(1.1);
-}
-
-.tree-four {
-    right: 5%;
-    transform: scale(.8);
-}
-
-.tree-five {
-    left: 48%;
-    transform: scale(.7);
-}
-
 /* =========================================
    ПАНЕЛЬ АВТОРА
 ========================================= */
@@ -1962,11 +1775,23 @@ details.spoiler[open] > .spoiler-content {
         padding: 40px 25px 28px;
     }
 
-    .author-cloud {
-        transform: scale(.7);
-    }
+}
 
-    .author-tree {
-        transform: scale(.65);
-    }
+/* ===== Иллюстрация авторского мира ===== */
+.author-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0;
+    background: url("images/author-world.png") center center / cover no-repeat;
+    transition: opacity 1.1s ease;
+    pointer-events: none;
+}
+
+.author-world.has-author-background .author-background {
+    opacity: 1;
+}
+
+.author-world.has-author-background .author-panel {
+    z-index: 6;
 }
