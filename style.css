@@ -2454,3 +2454,24 @@ details.spoiler[open] > .spoiler-content {
         min-height: 320px;
     }
 }
+
+
+/* Невидимая активная область крайней верхней правой звезды */
+#author-star-trigger {
+    position: absolute;
+    top: 176px;
+    right: calc(6% - 11px);
+    z-index: 30;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+#author-star-trigger:focus-visible {
+    outline: 1px solid rgba(232, 210, 165, .75);
+    outline-offset: 3px;
+}
