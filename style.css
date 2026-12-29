@@ -1502,6 +1502,18 @@ details.spoiler[open] > .spoiler-content {
     transform: translate(-50%, -50%) scale(1);
 }
 
+/* Кольцо временно переносится в body, чтобы не обрезаться слоем hero */
+.hero-portal-link.author-disk-in-flight {
+    display: block;
+    border: 1px solid rgba(180, 154, 104, 0.14);
+    border-radius: 50%;
+    background: transparent;
+    box-shadow:
+        0 0 0 24px rgba(180, 154, 104, 0.025),
+        0 0 0 48px rgba(180, 154, 104, 0.02);
+    pointer-events: none;
+}
+
 /* =========================================
    СКРЫТЫЙ ПЕРЕХОД В МИР АВТОРА
 ========================================= */

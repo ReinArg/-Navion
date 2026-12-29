@@ -219,7 +219,78 @@ const loginMessage = document.getElementById("authorLoginMessage");
 let authorTimer = null;
 let transitionTimer = null;
 let openingTimer = null;
+let diskCenterTimer = null;
+let diskReturnTimer = null;
 let opening = false;
+
+const authorDisk = document.querySelector(".hero-portal-link");
+let authorDiskPlaceholder = null;
+let authorDiskOriginalStyle = null;
+let authorDiskOriginalPosition = null;
+
+// Перемещаем само кольцо в центр, сохраняя его исходное место в DOM.
+function moveAuthorDiskToCenter() {
+    const rect = authorDisk.getBoundingClientRect();
+
+    authorDiskOriginalPosition = {
+        left: rect.left,
+        top: rect.top
+    };
+
+    authorDiskOriginalStyle = authorDisk.getAttribute("style");
+    authorDiskPlaceholder = document.createComment("author-disk-original-position");
+    authorDisk.parentNode.insertBefore(authorDiskPlaceholder, authorDisk);
+    document.body.appendChild(authorDisk);
+
+    authorDisk.classList.add("author-disk-in-flight");
+    Object.assign(authorDisk.style, {
+        position: "fixed",
+        left: rect.left + "px",
+        top: rect.top + "px",
+        right: "auto",
+        bottom: "auto",
+        width: rect.width + "px",
+        height: rect.height + "px",
+        margin: "0",
+        transform: "none",
+        zIndex: "100000",
+        transition: "none"
+    });
+
+    // Фиксируем начальное положение перед запуском движения.
+    void authorDisk.offsetWidth;
+
+    authorDisk.style.transition =
+        "left 1.1s cubic-bezier(.2,.75,.25,1), top 1.1s cubic-bezier(.2,.75,.25,1)";
+
+    requestAnimationFrame(() => {
+        authorDisk.style.left = (window.innerWidth - rect.width) / 2 + "px";
+        authorDisk.style.top = (window.innerHeight - rect.height) / 2 + "px";
+    });
+}
+
+// Возвращаем кольцо на прежнее место и восстанавливаем его исходные стили.
+function restoreAuthorDisk() {
+    if (authorDiskPlaceholder && authorDiskPlaceholder.parentNode) {
+        authorDiskPlaceholder.parentNode.insertBefore(
+            authorDisk,
+            authorDiskPlaceholder
+        );
+        authorDiskPlaceholder.remove();
+    }
+
+    authorDisk.classList.remove("author-disk-in-flight");
+
+    if (authorDiskOriginalStyle === null) {
+        authorDisk.removeAttribute("style");
+    } else {
+        authorDisk.setAttribute("style", authorDiskOriginalStyle);
+    }
+
+    authorDiskPlaceholder = null;
+    authorDiskOriginalStyle = null;
+    authorDiskOriginalPosition = null;
+}
 
 // Начало перехода
 function startAuthorTransition() {
@@ -230,21 +301,24 @@ function startAuthorTransition() {
     authorWorld.classList.add("is-preparing");
     authorWorld.setAttribute("aria-hidden", "false");
 
-    // Начинается расширение золотой поверхности
-    requestAnimationFrame(() => {
+    // Сначала само кольцо перемещается в центр экрана.
+    moveAuthorDiskToCenter();
+
+    // Только после прибытия кольца начинается раскрытие архива.
+    diskCenterTimer = setTimeout(() => {
+        authorDisk.style.zIndex = "99998";
         authorWorld.classList.add("is-opening");
-    });
 
-    // После завершения приближения раскрываем среду
-    openingTimer = setTimeout(() => {
-        authorWorld.classList.add("is-open");
-        document.body.classList.add("author-world-active");
+        openingTimer = setTimeout(() => {
+            authorWorld.classList.add("is-open");
+            document.body.classList.add("author-world-active");
 
-        setTimeout(() => {
-            document.getElementById("authorPassword").focus();
-        }, 1200);
+            setTimeout(() => {
+                document.getElementById("authorPassword").focus();
+            }, 1200);
 
-    }, 2700);
+        }, 2700);
+    }, 1100);
 }
 
 // Наведение на центр кольца
@@ -293,7 +367,8 @@ document.querySelector(".hero-portal-link").addEventListener(
 
 // Закрытие авторской среды
 function closeAuthorWorld() {
-    if (!opening || authorWorld.classList.contains("is-closing")) return;
+    if (!opening || !authorWorld.classList.contains("is-open") ||
+        authorWorld.classList.contains("is-closing")) return;
 
     clearTimeout(openingTimer);
 
@@ -301,16 +376,28 @@ function closeAuthorWorld() {
     authorWorld.classList.add("is-closing");
     document.body.classList.remove("author-world-active");
 
+    // Архив закрывается к тому же центру, где остановилось кольцо.
     setTimeout(() => {
         authorWorld.classList.remove("is-closing");
         authorWorld.classList.remove("is-opening");
         authorWorld.classList.remove("is-preparing");
-
         authorWorld.setAttribute("aria-hidden", "true");
 
-        authorSpark.classList.remove("is-visible");
+        // После закрытия кольцо возвращается в исходный угол.
+        authorDisk.style.zIndex = "100000";
+        authorDisk.style.transition =
+            "left 1s cubic-bezier(.2,.75,.25,1), top 1s cubic-bezier(.2,.75,.25,1)";
 
-        opening = false;
+        requestAnimationFrame(() => {
+            authorDisk.style.left = authorDiskOriginalPosition.left + "px";
+            authorDisk.style.top = authorDiskOriginalPosition.top + "px";
+        });
+
+        diskReturnTimer = setTimeout(() => {
+            restoreAuthorDisk();
+            authorSpark.classList.remove("is-visible");
+            opening = false;
+        }, 1000);
     }, 1600);
 }
 
@@ -318,7 +405,7 @@ closeButton.addEventListener("click", closeAuthorWorld);
 
 // Закрытие клавишей Escape
 document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && opening) {
+    if (event.key === "Escape" && authorWorld.classList.contains("is-open")) {
         closeAuthorWorld();
     }
 });
