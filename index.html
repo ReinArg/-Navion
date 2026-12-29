@@ -185,7 +185,7 @@
             <form id="authorLoginForm">
                 <label for="authorPassword">Пароль доступа</label>
                 <input
-                    type="password"
+                    type="text"
                     id="authorPassword"
                     placeholder="Введите пароль"
                     autocomplete="current-password"
@@ -212,19 +212,63 @@
             <div class="author-dashboard-content">
                 <section class="author-tab-panel is-active" data-author-panel="diary">
                     <h3>Дневник разработчика</h3>
-                    <p>Раздел подготовлен. Записи можно будет добавить отдельно.</p>
+                    <div class="author-editor" data-editor="diary">
+                        <div class="author-editor-toolbar" role="toolbar" aria-label="Оформление текста">
+                            <button type="button" data-command="bold" title="Жирный"><strong>B</strong></button>
+                            <button type="button" data-command="italic" title="Курсив"><em>I</em></button>
+                            <button type="button" data-command="underline" title="Подчёркнутый"><u>U</u></button>
+                            <button type="button" data-command="insertUnorderedList" title="Маркированный список">• Список</button>
+                            <button type="button" data-command="insertOrderedList" title="Нумерованный список">1. Список</button>
+                            <label class="author-color-control" title="Цвет текста">Цвет <input type="color" data-color value="#f0eadc"></label>
+                        </div>
+                        <div class="author-editor-area" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Начните запись..." spellcheck="true"></div>
+                        <div class="author-editor-status" aria-live="polite">Автосохранение включено</div>
+                    </div>
                 </section>
                 <section class="author-tab-panel" data-author-panel="notes" hidden>
                     <h3>Заметки разработчика</h3>
-                    <p>Раздел подготовлен. Заметки можно будет добавить отдельно.</p>
+                    <div class="author-editor" data-editor="notes">
+                        <div class="author-editor-toolbar" role="toolbar" aria-label="Оформление текста">
+                            <button type="button" data-command="bold" title="Жирный"><strong>B</strong></button>
+                            <button type="button" data-command="italic" title="Курсив"><em>I</em></button>
+                            <button type="button" data-command="underline" title="Подчёркнутый"><u>U</u></button>
+                            <button type="button" data-command="insertUnorderedList" title="Маркированный список">• Список</button>
+                            <button type="button" data-command="insertOrderedList" title="Нумерованный список">1. Список</button>
+                            <label class="author-color-control" title="Цвет текста">Цвет <input type="color" data-color value="#f0eadc"></label>
+                        </div>
+                        <div class="author-editor-area" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Запишите заметку..." spellcheck="true"></div>
+                        <div class="author-editor-status" aria-live="polite">Автосохранение включено</div>
+                    </div>
                 </section>
                 <section class="author-tab-panel" data-author-panel="plan" hidden>
                     <h3>План</h3>
-                    <p>Раздел подготовлен. Пункты плана можно будет добавить отдельно.</p>
+                    <div class="author-editor" data-editor="plan">
+                        <div class="author-editor-toolbar" role="toolbar" aria-label="Оформление текста">
+                            <button type="button" data-command="bold" title="Жирный"><strong>B</strong></button>
+                            <button type="button" data-command="italic" title="Курсив"><em>I</em></button>
+                            <button type="button" data-command="underline" title="Подчёркнутый"><u>U</u></button>
+                            <button type="button" data-command="insertUnorderedList" title="Маркированный список">• Список</button>
+                            <button type="button" data-command="insertOrderedList" title="Нумерованный список">1. Список</button>
+                            <label class="author-color-control" title="Цвет текста">Цвет <input type="color" data-color value="#f0eadc"></label>
+                        </div>
+                        <div class="author-editor-area" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Составьте план..." spellcheck="true"></div>
+                        <div class="author-editor-status" aria-live="polite">Автосохранение включено</div>
+                    </div>
                 </section>
                 <section class="author-tab-panel" data-author-panel="plot" hidden>
                     <h3>Структура сюжета</h3>
-                    <p>Раздел подготовлен. Структуру сюжета можно будет добавить отдельно.</p>
+                    <div class="author-editor" data-editor="plot">
+                        <div class="author-editor-toolbar" role="toolbar" aria-label="Оформление текста">
+                            <button type="button" data-command="bold" title="Жирный"><strong>B</strong></button>
+                            <button type="button" data-command="italic" title="Курсив"><em>I</em></button>
+                            <button type="button" data-command="underline" title="Подчёркнутый"><u>U</u></button>
+                            <button type="button" data-command="insertUnorderedList" title="Маркированный список">• Список</button>
+                            <button type="button" data-command="insertOrderedList" title="Нумерованный список">1. Список</button>
+                            <label class="author-color-control" title="Цвет текста">Цвет <input type="color" data-color value="#f0eadc"></label>
+                        </div>
+                        <div class="author-editor-area" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Опишите сюжет..." spellcheck="true"></div>
+                        <div class="author-editor-status" aria-live="polite">Автосохранение включено</div>
+                    </div>
                 </section>
             </div>
         </div>
@@ -471,7 +515,11 @@ loginForm.addEventListener("submit", async (event) => {
 
         if (enteredHash === AUTHOR_PASSWORD_HASH) {
             document.getElementById("authorLoginView").hidden = true;
-            document.getElementById("authorDashboard").hidden = false;
+            const dashboard = document.getElementById("authorDashboard");
+            dashboard.hidden = false;
+            dashboard.classList.remove("is-entering");
+            void dashboard.offsetWidth;
+            dashboard.classList.add("is-entering");
             loginMessage.textContent = "";
             passwordInput.value = "";
             activateAuthorTab("diary");
@@ -507,6 +555,52 @@ document.querySelectorAll(".author-tab").forEach((button) => {
         activateAuthorTab(button.dataset.authorTab);
     });
 });
+
+// Редакторы разделов: автосохранение в локальном хранилище браузера.
+function initializeAuthorEditors() {
+    document.querySelectorAll(".author-editor").forEach((editor) => {
+        const name = editor.dataset.editor;
+        const area = editor.querySelector(".author-editor-area");
+        const status = editor.querySelector(".author-editor-status");
+        const storageKey = "navion-author-editor-" + name;
+
+        try {
+            area.innerHTML = localStorage.getItem(storageKey) || "";
+        } catch (error) {
+            status.textContent = "Локальное сохранение недоступно в этом браузере.";
+        }
+
+        editor.querySelectorAll("[data-command]").forEach((button) => {
+            button.addEventListener("mousedown", (event) => event.preventDefault());
+            button.addEventListener("click", () => {
+                area.focus();
+                document.execCommand(button.dataset.command, false, null);
+                saveEditor();
+            });
+        });
+
+        const colorPicker = editor.querySelector("[data-color]");
+        colorPicker.addEventListener("input", () => {
+            area.focus();
+            document.execCommand("foreColor", false, colorPicker.value);
+            saveEditor();
+        });
+
+        function saveEditor() {
+            try {
+                localStorage.setItem(storageKey, area.innerHTML);
+                status.textContent = "Сохранено в этом браузере";
+            } catch (error) {
+                status.textContent = "Не удалось сохранить запись.";
+            }
+        }
+
+        area.addEventListener("input", saveEditor);
+    });
+}
+
+initializeAuthorEditors();
+
 </script>
 </body>
 </html>

@@ -1894,3 +1894,99 @@ details.spoiler[open] > .spoiler-content {
         padding: 20px 17px;
     }
 }
+
+
+/* Плавное появление рабочего архива после входа */
+.author-dashboard.is-entering {
+    animation: author-dashboard-enter .75s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes author-dashboard-enter {
+    from { opacity: 0; transform: translateY(18px) scale(.985); filter: blur(5px); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+/* Минималистичный редактор заметок */
+.author-editor {
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 8px;
+    background: rgba(5, 14, 21, .5);
+}
+.author-editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.045);
+}
+.author-editor-toolbar button {
+    min-height: 32px;
+    padding: 5px 9px;
+    color: rgba(255,255,255,.86);
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 5px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+.author-editor-toolbar button:hover {
+    color: #fff0cf;
+    border-color: rgba(215,189,136,.7);
+    background: rgba(215,189,136,.12);
+}
+.author-color-control {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+    margin: 0 !important;
+    padding: 3px 7px;
+    color: rgba(255,255,255,.8) !important;
+    font-size: 12px !important;
+    cursor: pointer;
+}
+.author-color-control input {
+    width: 28px !important;
+    height: 25px !important;
+    padding: 2px !important;
+    border: 1px solid rgba(255,255,255,.25) !important;
+    border-radius: 4px !important;
+    background: transparent !important;
+    cursor: pointer;
+}
+.author-editor-area {
+    min-height: 300px;
+    padding: 18px 20px;
+    color: #f0eadc;
+    font-size: 14px;
+    line-height: 1.75;
+    text-align: left;
+    outline: none;
+    overflow-wrap: anywhere;
+}
+.author-editor-area:empty::before {
+    content: attr(data-placeholder);
+    color: rgba(255,255,255,.38);
+    pointer-events: none;
+}
+.author-editor-area ul,
+.author-editor-area ol {
+    padding-left: 25px;
+}
+.author-editor-status {
+    min-height: 28px;
+    padding: 5px 12px;
+    color: rgba(255,255,255,.48);
+    border-top: 1px solid rgba(255,255,255,.1);
+    font-size: 11px;
+}
+.author-editor-area:focus {
+    box-shadow: inset 0 0 0 1px rgba(215,189,136,.15);
+}
+@media (max-width: 700px) {
+    .author-editor-area { min-height: 240px; padding: 14px; }
+    .author-editor-toolbar { gap: 5px; padding: 8px; }
+    .author-editor-toolbar button { padding: 5px 7px; }
+}
