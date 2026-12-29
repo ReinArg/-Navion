@@ -36,11 +36,14 @@ function cors(request, env) {
 async function githubPut(env, path, bytes, message, contentType="application/octet-stream") {
   const api = "https://api.github.com/repos/" + env.GITHUB_OWNER + "/" + env.GITHUB_REPO + "/contents/" + path;
   const current = await fetch(api + "?ref=" + encodeURIComponent(env.GITHUB_BRANCH || "main"), {
-    headers: { authorization: "Bearer " + env.GITHUB_TOKEN, accept: "application/vnd.github+json", "x-github-api-version":"2022-11-28" }
+    headers: { authorization: "Bearer " + env.GITHUB_TOKEN, accept: "application/vnd.github+json", "x-github-api-version":"2022-11-28", "user-agent":"Navion-Character-Publisher" }
   });
   let sha;
   if (current.ok) sha = (await current.json()).sha;
-  else if (current.status !== 404) throw new Error("GitHub read failed for " + path + ": " + current.status);
+  else if (current.status !== 404) {
+    const detail = (await current.text()).slice(0,500);
+    throw new Error("GitHub read failed for " + path + ": " + current.status + " " + detail);
+  }
   const body = {
     message,
     content: bytesToBase64(bytes),
@@ -53,7 +56,8 @@ async function githubPut(env, path, bytes, message, contentType="application/oct
       authorization:"Bearer " + env.GITHUB_TOKEN,
       accept:"application/vnd.github+json",
       "content-type":"application/json",
-      "x-github-api-version":"2022-11-28"
+      "x-github-api-version":"2022-11-28",
+      "user-agent":"Navion-Character-Publisher"
     },
     body:JSON.stringify(body)
   });
