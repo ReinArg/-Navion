@@ -1800,3 +1800,97 @@ details.spoiler[open] > .spoiler-content {
 .author-world.has-author-background .author-panel {
     z-index: 6;
 }
+
+
+/* ===== Интерфейс разработчика после входа ===== */
+.author-dashboard[hidden],
+.author-tab-panel[hidden] {
+    display: none !important;
+}
+
+.author-panel:has(.author-dashboard:not([hidden])) {
+    width: min(920px, calc(100% - 36px));
+    max-height: min(82vh, 760px);
+    overflow: auto;
+    padding: 38px;
+    top: 50%;
+}
+
+.author-dashboard-heading {
+    margin-bottom: 24px;
+}
+
+.author-dashboard-heading h2 {
+    margin-bottom: 0;
+}
+
+.author-dashboard-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    margin: 22px 0;
+}
+
+.author-dashboard-nav .author-tab {
+    min-height: 58px;
+    padding: 10px 12px;
+    color: rgba(255,255,255,.78);
+    background: rgba(9, 20, 28, .42);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 7px;
+    font: inherit;
+    font-size: 13px;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.author-dashboard-nav .author-tab:hover,
+.author-dashboard-nav .author-tab.is-active {
+    color: #fff0cf;
+    border-color: rgba(215,189,136,.75);
+    background: rgba(125, 100, 58, .28);
+    box-shadow: 0 0 18px rgba(215,189,136,.10);
+}
+
+.author-dashboard-content {
+    min-height: 270px;
+    padding: 25px 27px;
+    background: rgba(8, 18, 25, .48);
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 8px;
+}
+
+.author-tab-panel h3 {
+    margin: 0 0 14px;
+    color: #fff0cf;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: normal;
+}
+
+.author-tab-panel p {
+    color: rgba(255,255,255,.72);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.author-dashboard-nav .author-tab:focus-visible {
+    outline: 2px solid #e6ca91;
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .author-panel:has(.author-dashboard:not([hidden])) {
+        padding: 34px 18px 22px;
+    }
+
+    .author-dashboard-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .author-dashboard-content {
+        min-height: 220px;
+        padding: 20px 17px;
+    }
+}
