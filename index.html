@@ -273,7 +273,7 @@
                 </section>
                 <section class="author-tab-panel" data-author-panel="characters" hidden>
                     <h3>Карты персонажей</h3>
-                    <p class="character-editor-note">Редактируйте существующие карты или создавайте новые. Изменения сохраняются в этом браузере; для публикации используйте экспорт файлов ниже.</p>
+                    <p class="character-editor-note">Выберите существующую карту или создайте новую. Поля расположены так же, как в готовом досье персонажа.</p>
                     <div class="character-editor-layout">
                         <div class="character-editor-list">
                             <label for="characterSelect">Персонаж</label>
@@ -281,28 +281,65 @@
                             <button type="button" id="characterNew" class="character-editor-action">＋ Новая карта</button>
                         </div>
                         <form id="characterForm" class="character-editor-form">
-                            <div class="character-editor-grid">
-                                <label>Полное имя персонажа<input name="name" required></label>
-                                <label>Имя на главной вкладке<input name="displayName" placeholder="Например: Сения"></label>
-                                <label>Краткое описание для главной<textarea name="description" rows="2"></textarea></label>
-                                <label>Имя файла страницы<input name="page" placeholder="character.html?id=slug" required></label>
-                                <label>Путь к портрету<input name="portrait" placeholder="images/name.png"></label>
-                                <label>Название музыкальной темы<input name="musicTitle"></label>
-                                <label>Путь к музыке<input name="music" placeholder="music/name.mp3"></label>
-                                <label class="character-editor-wide">Общая информация<textarea name="info" rows="5"></textarea></label>
-                                <label class="character-editor-wide">Способности<textarea name="abilities" rows="5"></textarea></label>
-                                <label class="character-editor-wide">Скрытая информация / спойлер<textarea name="spoiler" rows="3"></textarea></label>
-                                <label>Загрузить портрет<input id="characterPortraitFile" type="file" accept="image/*"></label>
-                                <label>Загрузить музыку<input id="characterMusicFile" type="file" accept="audio/*"></label>
-                            </div>
+                            <div class="character-identity-grid">
+    <label>Полное имя персонажа<input name="name" required placeholder="Полное имя"></label>
+    <label>Имя на главной вкладке<input name="displayName" placeholder="Короткое имя"></label>
+    <label class="character-identity-description">Краткое описание для главной<textarea name="description" rows="2" placeholder="Коротко представьте персонажа читателю..."></textarea></label>
+</div>
+
+<div class="character-dossier-editor">
+    <aside class="character-dossier-sidebar">
+        <div class="character-portrait-slot">
+            <img id="characterPortraitPreviewImage" alt="Предпросмотр портрета" hidden>
+            <div class="character-portrait-placeholder" id="characterPortraitPlaceholder">
+                <span class="portrait-placeholder-mark" aria-hidden="true">✧</span>
+                <span>Портрет персонажа</span>
+            </div>
+            <label class="character-media-button" for="characterPortraitFile">Добавить фото</label>
+            <input id="characterPortraitFile" type="file" accept="image/*">
+        </div>
+
+        <div class="character-music-slot">
+            <span class="character-music-label">МУЗЫКАЛЬНАЯ ТЕМА</span>
+            <input name="musicTitle" placeholder="Название темы">
+            <label class="character-music-upload" for="characterMusicFile">
+                <span class="music-upload-symbol" aria-hidden="true">♫</span>
+                <span id="characterMusicFileName">Добавить музыку</span>
+            </label>
+            <input id="characterMusicFile" type="file" accept="audio/*">
+        </div>
+    </aside>
+
+    <div class="character-dossier-content">
+        <section class="character-dossier-section">
+            <h4>Общая информация</h4>
+            <textarea name="info" rows="9" placeholder="История персонажа, происхождение, характер, место в мире и другие важные сведения..."></textarea>
+        </section>
+        <section class="character-dossier-section">
+            <h4>Способности</h4>
+            <textarea name="abilities" rows="7" placeholder="Опишите способности, ограничения, особенности и принципы их работы..."></textarea>
+        </section>
+        <details class="character-editor-spoiler" open>
+            <summary>Скрытая информация</summary>
+            <textarea name="spoiler" rows="5" placeholder="Сведения, которые не должны отображаться в открытой версии досье..."></textarea>
+        </details>
+    </div>
+</div>
+
+<details class="character-editor-meta">
+    <summary>Дополнительные параметры страницы</summary>
+    <label>Адрес страницы<input name="page" placeholder="character.html?id=slug" required></label>
+</details>
+<input type="hidden" name="portrait">
+<input type="hidden" name="music">
                             <div class="character-editor-actions">
                                 <button type="submit" class="character-editor-action">Сохранить карту</button>
                                 
                             </div>
-                            <p id="characterEditorStatus" role="status">Данные загружаются…</p>
+                            <p id="characterEditorStatus" role="status">Готово к редактированию.</p>
                         </form>
                     </div>
-                    <p class="character-editor-note">Изменения и загруженные медиафайлы отправляются на сайт кнопкой «Опубликовать на сайте». Ручная загрузка файлов не требуется.</p>
+                    <p class="character-editor-note">Фото, музыка и текстовые изменения отправляются вместе с картой при публикации.</p>
                 </section>
             </div>
         </div>
