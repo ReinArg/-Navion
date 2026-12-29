@@ -44,7 +44,7 @@
     <section class="section" id="characters">
         <h2>Персонажи</h2>
 
-        <div class="cards">
+        <div class="cards" id="publicCharacterCards">
             <a href="rein.html" class="card">
                 <h3>Рейн</h3>
                 <p>Простой парень из Священной Империи, чьи мотивы остаются неясны никому. Пидор.</p>
@@ -207,6 +207,7 @@
                 <button type="button" class="author-tab" data-author-tab="notes">Заметки разработчика</button>
                 <button type="button" class="author-tab" data-author-tab="plan">План</button>
                 <button type="button" class="author-tab" data-author-tab="plot">Структура сюжета</button>
+                <button type="button" class="author-tab" data-author-tab="characters">Карты персонажей</button>
             </nav>
 
             <div class="author-dashboard-content">
@@ -269,6 +270,38 @@
                         <div class="author-editor-area" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Опишите сюжет..." spellcheck="true"></div>
                         <div class="author-editor-status" aria-live="polite">Автосохранение включено</div>
                     </div>
+                </section>
+                <section class="author-tab-panel" data-author-panel="characters" hidden>
+                    <h3>Карты персонажей</h3>
+                    <p class="character-editor-note">Редактируйте существующие карты или создавайте новые. Изменения сохраняются в этом браузере; для публикации используйте экспорт файлов ниже.</p>
+                    <div class="character-editor-layout">
+                        <div class="character-editor-list">
+                            <label for="characterSelect">Персонаж</label>
+                            <select id="characterSelect"></select>
+                            <button type="button" id="characterNew" class="character-editor-action">＋ Новая карта</button>
+                        </div>
+                        <form id="characterForm" class="character-editor-form">
+                            <div class="character-editor-grid">
+                                <label>Имя персонажа<input name="name" required></label>
+                                <label>Краткое описание для главной<textarea name="description" rows="2"></textarea></label>
+                                <label>Имя файла страницы<input name="page" placeholder="character.html?id=slug" required></label>
+                                <label>Путь к портрету<input name="portrait" placeholder="images/name.png"></label>
+                                <label>Название музыкальной темы<input name="musicTitle"></label>
+                                <label>Путь к музыке<input name="music" placeholder="music/name.mp3"></label>
+                                <label class="character-editor-wide">Общая информация<textarea name="info" rows="5"></textarea></label>
+                                <label class="character-editor-wide">Способности<textarea name="abilities" rows="5"></textarea></label>
+                                <label class="character-editor-wide">Скрытая информация / спойлер<textarea name="spoiler" rows="3"></textarea></label>
+                                <label>Загрузить портрет<input id="characterPortraitFile" type="file" accept="image/*"></label>
+                                <label>Загрузить музыку<input id="characterMusicFile" type="file" accept="audio/*"></label>
+                            </div>
+                            <div class="character-editor-actions">
+                                <button type="submit" class="character-editor-action">Сохранить карту</button>
+                                <button type="button" id="characterExport" class="character-editor-action">Экспорт characters.json</button>
+                            </div>
+                            <p id="characterEditorStatus" role="status">Данные загружаются…</p>
+                        </form>
+                    </div>
+                    <p class="character-editor-note">Загруженные медиафайлы скачиваются отдельно при экспорте. Их нужно положить в указанные папки репозитория вместе с characters.json. Никакие токены GitHub в браузере не используются.</p>
                 </section>
             </div>
         </div>
@@ -602,5 +635,6 @@ function initializeAuthorEditors() {
 initializeAuthorEditors();
 
 </script>
+<script src="characters.js"></script>
 </body>
 </html>

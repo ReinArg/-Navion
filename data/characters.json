@@ -1,0 +1,98 @@
+[
+  {
+    "id": "rein",
+    "name": "Рейн",
+    "description": "Простой парень из Священной Империи, чьи мотивы остаются неясны никому. Пидор.",
+    "page": "rein.html",
+    "portrait": "images/rein.png",
+    "musicTitle": "Rein — Theme",
+    "music": "music/rein-theme.m4a",
+    "info": "Здесь находится биография персонажа.",
+    "abilities": "Здесь описываются способности.",
+    "spoiler": "сосал хуй"
+  },
+  {
+    "id": "agnest",
+    "name": "Агнест",
+    "description": "Аристократ из Рестариоса. Самодовольный и беспечный, но так обаятелен. Сосалка Рейна.",
+    "page": "agnest.html",
+    "portrait": "images/agnest.png",
+    "musicTitle": "Agnest — Theme",
+    "music": "music/agnest-theme.m4a",
+    "info": "Здесь находится биография персонажа.",
+    "abilities": "Здесь описываются способности.",
+    "spoiler": "не настоящий Агнест, а лишь одна из его многочисленных копий"
+  },
+  {
+    "id": "revers",
+    "name": "Реверс",
+    "description": "Девушка неизвестного происхождения со старым говором.",
+    "page": "revers.html",
+    "portrait": "images/revers.png",
+    "musicTitle": "Revers — Theme",
+    "music": "music/revers-theme.m4a",
+    "info": "Здесь находится биография персонажа.",
+    "abilities": "Здесь описываются способности.",
+    "spoiler": "полное имя Реверс Девайн, родная дочь Рейна из третьей эпохи"
+  },
+  {
+    "id": "senia",
+    "name": "Сения Диольсор",
+    "description": "Бедная крестьянка из Крестона.",
+    "page": "senia.html",
+    "portrait": "images/senia.png",
+    "musicTitle": "Senia — Theme",
+    "music": "music/senia-theme.m4a",
+    "info": "Здесь находится биография персонажа.",
+    "abilities": "Здесь описываются способности.",
+    "spoiler": "Дочь генерала Священной Империи Эльвира Эвена"
+  },
+  {
+    "id": "sairus",
+    "name": "Сайрус Рубели",
+    "description": "Молодой и амбициозный юноша, желающий стать искателем приключений.",
+    "page": "sairus.html",
+    "portrait": "images/sairus.png",
+    "musicTitle": "Sairus — Theme",
+    "music": "music/sairus-theme.m4a",
+    "info": "Здесь находится биография персонажа.",
+    "abilities": "Здесь описываются способности.",
+    "spoiler": "сосал хуй"
+  },
+  {
+    "id": "kaleo",
+    "name": "Калео Шерл",
+    "description": "Заносчивый парень из далекой деревни, ищущий славы.",
+    "page": "kaleo.html",
+    "portrait": "images/kaleo.png",
+    "musicTitle": "Kaleo Sherl — Theme",
+    "music": "music/kaleo-theme.m4a",
+    "info": "Здесь находится биография персонажа.",
+    "abilities": "Здесь описываются способности.",
+    "spoiler": "сосал хуй"
+  },
+  {
+    "id": "nel",
+    "name": "Нел Ортон",
+    "description": "Аристократ южной страны, нашедший себя в изучении осквернённых земель.",
+    "page": "nel.html",
+    "portrait": "images/nel.png",
+    "musicTitle": "Nel Orton — Theme",
+    "music": "music/nel-theme.m4a",
+    "info": "Здесь находится биография персонажа.",
+    "abilities": "Здесь описываются способности.",
+    "spoiler": ""
+  },
+  {
+    "id": "siel",
+    "name": "Сиэль",
+    "description": "Сирота из расы зверолюдей.",
+    "page": "siel.html",
+    "portrait": "images/siel.png",
+    "musicTitle": "Rein — Theme",
+    "music": "music/siel-theme.m4a",
+    "info": "Здесь находится биография персонажа.",
+    "abilities": "Здесь описываются способности.",
+    "spoiler": ""
+  }
+]
