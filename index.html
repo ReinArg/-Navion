@@ -163,21 +163,178 @@
     Авторская вселенная · Все права принадлежат автору
 </footer>
 
-    <script>
+    <!-- Скрытая среда автора -->
+<div class="author-world" id="authorWorld" aria-hidden="true">
+
+    <div class="author-sky"></div>
+
+    <div class="author-cloud cloud-one"></div>
+    <div class="author-cloud cloud-two"></div>
+    <div class="author-cloud cloud-three"></div>
+
+    <div class="author-mountains"></div>
+    <div class="author-hills"></div>
+
+    <div class="author-forest">
+        <span class="author-tree tree-one"></span>
+        <span class="author-tree tree-two"></span>
+        <span class="author-tree tree-three"></span>
+        <span class="author-tree tree-four"></span>
+        <span class="author-tree tree-five"></span>
+    </div>
+
+    <section class="author-panel">
+
+        <button class="author-close" type="button" aria-label="Закрыть">
+            ×
+        </button>
+
+        <p class="author-subtitle">СКРЫТЫЙ РАЗДЕЛ</p>
+
+        <h2>Автор</h2>
+
+        <p class="author-description">
+            Доступ к внутренним функциям архива.
+        </p>
+
+        <form id="authorLoginForm">
+
+            <label for="authorPassword">Пароль доступа</label>
+
+            <input
+                type="password"
+                id="authorPassword"
+                placeholder="Введите пароль"
+                autocomplete="current-password"
+            >
+
+            <button type="submit">Войти</button>
+
+            <p id="authorLoginMessage"></p>
+
+        </form>
+
+    </section>
+</div>
+
+   <script>
 const authorSpark = document.querySelector(".author-spark");
+const authorWorld = document.getElementById("authorWorld");
+const closeButton = document.querySelector(".author-close");
+const loginForm = document.getElementById("authorLoginForm");
+const loginMessage = document.getElementById("authorLoginMessage");
 
 let authorTimer = null;
+let transitionTimer = null;
+let openingTimer = null;
+let opening = false;
 
+// Начало перехода
+function startAuthorTransition() {
+    if (opening) return;
+
+    opening = true;
+
+    authorWorld.classList.add("is-preparing");
+    authorWorld.setAttribute("aria-hidden", "false");
+
+    // Начинается расширение золотой поверхности
+    requestAnimationFrame(() => {
+        authorWorld.classList.add("is-opening");
+    });
+
+    // После завершения приближения раскрываем среду
+    openingTimer = setTimeout(() => {
+        authorWorld.classList.add("is-open");
+        document.body.classList.add("author-world-active");
+
+        setTimeout(() => {
+            document.getElementById("authorPassword").focus();
+        }, 1200);
+
+    }, 2700);
+}
+
+// Наведение на центр кольца
 authorSpark.addEventListener("pointerenter", () => {
+    if (opening) return;
+
+    clearTimeout(authorTimer);
+    clearTimeout(transitionTimer);
+
     authorTimer = setTimeout(() => {
+
+        // Через 2 минуты появляется золотая точка
         authorSpark.classList.add("is-visible");
+
+        // Ещё через 25 секунд начинается переход
+        transitionTimer = setTimeout(() => {
+            startAuthorTransition();
+        }, 25000);
+
     }, 120000);
 });
 
+// Если курсор покидает центр до начала перехода
 authorSpark.addEventListener("pointerleave", () => {
+    if (opening) return;
+
     clearTimeout(authorTimer);
+    clearTimeout(transitionTimer);
+
     authorTimer = null;
+    transitionTimer = null;
+
     authorSpark.classList.remove("is-visible");
+});
+
+// Обычное нажатие на кольцо сохраняет прежнюю навигацию.
+// Во время перехода не открываем портал.
+document.querySelector(".hero-portal-link").addEventListener(
+    "click",
+    (event) => {
+        if (opening) {
+            event.preventDefault();
+        }
+    }
+);
+
+// Закрытие авторской среды
+function closeAuthorWorld() {
+    if (!opening) return;
+
+    clearTimeout(openingTimer);
+
+    authorWorld.classList.remove("is-open");
+    document.body.classList.remove("author-world-active");
+
+    setTimeout(() => {
+        authorWorld.classList.remove("is-opening");
+        authorWorld.classList.remove("is-preparing");
+
+        authorWorld.setAttribute("aria-hidden", "true");
+
+        authorSpark.classList.remove("is-visible");
+
+        opening = false;
+    }, 1600);
+}
+
+closeButton.addEventListener("click", closeAuthorWorld);
+
+// Закрытие клавишей Escape
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && opening) {
+        closeAuthorWorld();
+    }
+});
+
+// Пока проверка пароля не подключена
+loginForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    loginMessage.textContent =
+        "Проверка пароля пока не подключена.";
 });
 </script>
 </body>
