@@ -40,6 +40,14 @@
     </p>
 </section>
 
+<!-- Невидимая зона нажатия поверх самой верхней правой звезды -->
+<button
+    id="author-star-trigger"
+    type="button"
+    aria-label="Открыть панель автора"
+    title="Открыть панель автора"
+></button>
+
 <main>
     <section class="section" id="characters">
         <h2>Персонажи</h2>
@@ -437,6 +445,17 @@ function restoreAuthorDisk() {
 }
 
 // Начало перехода
+// Нажатие на крайнюю верхнюю правую звезду открывает ту же панель автора.
+document.getElementById("author-star-trigger").addEventListener("click", (event) => {
+    event.preventDefault();
+    if (opening) return;
+
+    clearTimeout(authorTimer);
+    clearTimeout(transitionTimer);
+    authorSpark.classList.remove("is-visible");
+    startAuthorTransition();
+});
+
 function startAuthorTransition() {
     if (opening) return;
 
