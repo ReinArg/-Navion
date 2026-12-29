@@ -2016,3 +2016,137 @@ details.spoiler[open] > .spoiler-content {
  .character-editor-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) { .character-editor-grid { grid-template-columns: 1fr; } .character-editor-wide { grid-column: auto; } }
+
+
+/* ===== Архив автора: единый визуальный стиль Навиона ===== */
+.author-panel:has(.author-dashboard:not([hidden])) {
+    width: min(1080px, calc(100% - 40px));
+    max-height: min(88vh, 900px);
+    padding: clamp(24px, 3vw, 42px);
+    color: var(--text);
+    background:
+        linear-gradient(145deg, rgba(16, 25, 42, .94), rgba(13, 19, 32, .94)),
+        radial-gradient(ellipse at 50% 0%, rgba(226, 164, 112, .14), transparent 68%);
+    border: 1px solid rgba(212, 175, 100, .42);
+    border-radius: 12px;
+    box-shadow: 0 28px 90px rgba(5, 10, 20, .58), inset 0 1px 0 rgba(255,255,255,.07);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.author-dashboard-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(212, 175, 100, .24);
+}
+
+.author-dashboard-heading .author-subtitle {
+    margin-bottom: 6px;
+    color: rgba(224, 194, 139, .72);
+    letter-spacing: 2.5px;
+}
+
+.author-dashboard-heading h2 {
+    color: #f0dfbd;
+    font-size: clamp(27px, 3vw, 35px);
+}
+
+.author-dashboard-nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin: 18px 0 16px;
+}
+
+.author-dashboard-nav .author-tab {
+    min-height: 48px;
+    padding: 9px 10px;
+    color: rgba(224, 228, 237, .76);
+    background: rgba(22, 34, 54, .72);
+    border: 1px solid rgba(180, 190, 210, .16);
+    border-radius: 7px;
+    font-size: 12px;
+    letter-spacing: .1px;
+    transition: background .22s ease, border-color .22s ease, color .22s ease, box-shadow .22s ease;
+}
+
+.author-dashboard-nav .author-tab:hover,
+.author-dashboard-nav .author-tab.is-active {
+    color: #f5e5c4;
+    background: linear-gradient(135deg, rgba(113, 91, 58, .38), rgba(39, 48, 65, .88));
+    border-color: rgba(218, 183, 119, .68);
+    box-shadow: 0 0 16px rgba(212, 175, 100, .09);
+}
+
+.author-dashboard-content {
+    min-height: 300px;
+    padding: clamp(18px, 2.4vw, 28px);
+    background: rgba(12, 21, 36, .72);
+    border: 1px solid rgba(180, 190, 210, .17);
+    border-radius: 9px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+
+.author-tab-panel h3 {
+    margin-bottom: 18px;
+    color: #ead6ad;
+    font-size: 24px;
+}
+
+.author-tab-panel p {
+    color: rgba(220, 224, 233, .72);
+}
+
+.author-editor {
+    background: rgba(8, 15, 27, .7);
+    border-color: rgba(192, 172, 132, .24);
+}
+
+.author-editor-toolbar {
+    background: rgba(35, 44, 62, .48);
+    border-bottom-color: rgba(192, 172, 132, .18);
+}
+
+.author-editor-toolbar button {
+    background: rgba(34, 45, 65, .72);
+    border-color: rgba(190, 198, 213, .17);
+}
+
+.author-editor-toolbar button:hover {
+    background: rgba(125, 100, 58, .25);
+}
+
+.author-editor-area {
+    color: #e8e4da;
+}
+
+.author-editor-status {
+    color: rgba(224, 194, 139, .68);
+    background: rgba(20, 30, 47, .55);
+    border-top-color: rgba(192, 172, 132, .15);
+}
+
+@media (max-width: 760px) {
+    .author-panel:has(.author-dashboard:not([hidden])) {
+        width: calc(100% - 20px);
+        max-height: 92vh;
+        padding: 24px 14px 16px;
+    }
+
+    .author-dashboard-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .author-dashboard-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .author-dashboard-content {
+        padding: 17px 13px;
+    }
+}
