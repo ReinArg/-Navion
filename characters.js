@@ -106,10 +106,28 @@ function initializeCharacterEditor() {
     const publisherSubmit=$(".publisher-submit",publishBox);
     const fields=["name","displayName","description","page","portrait","musicTitle","music","info","abilities","spoiler"];
     let activeId=null;
+    let portraitPreviewUrl=null;
+    function updatePortraitPreview(source) {
+        const image=$("#characterPortraitPreviewImage");
+        const placeholder=$("#characterPortraitPlaceholder");
+        if(!image || !placeholder) return;
+        if(source) {
+            image.src=source;
+            image.hidden=false;
+            placeholder.hidden=true;
+        } else {
+            image.removeAttribute("src");
+            image.hidden=true;
+            placeholder.hidden=false;
+        }
+    }
     function populate(person) {
         activeId=person.id;
         fields.forEach(key=>{form.elements[key].value=person[key]||"";});
         select.value=person.id;
+        updatePortraitPreview(person.portrait||"");
+        const musicName=$("#characterMusicFileName");
+        if(musicName) musicName.textContent=person.music ? person.music.split("/").pop() : "Добавить музыку";
     }
     function refreshList() {
         select.innerHTML=characters.map(p=>'<option value="'+escapeHtml(p.id)+'">'+escapeHtml(p.name)+'</option>').join("");
@@ -140,9 +158,18 @@ function initializeCharacterEditor() {
     [["characterPortraitFile","portrait","images/"],["characterMusicFile","music","music/"]].forEach(([inputId,key,folder])=>{
         $("#"+inputId).addEventListener("change",event=>{
             const file=event.target.files[0]; if(!file)return;
-            form.elements[key].value=folder+file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
-            mediaFiles.set(form.elements[key].value,file);
-            status.textContent="Файл выбран: "+file.name+". Он будет отправлен вместе с публикацией.";
+            const path=folder+file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
+            form.elements[key].value=path;
+            mediaFiles.set(path,file);
+            if(key==="portrait") {
+                if(portraitPreviewUrl) URL.revokeObjectURL(portraitPreviewUrl);
+                portraitPreviewUrl=URL.createObjectURL(file);
+                updatePortraitPreview(portraitPreviewUrl);
+            } else {
+                const musicName=$("#characterMusicFileName");
+                if(musicName) musicName.textContent=file.name;
+            }
+            status.textContent="Медиафайл добавлен к карте.";
         });
     });
     refreshList();
