@@ -2,6 +2,7 @@
 "use strict";
 const DATA_URL = "data/characters.json";
 const STORAGE_KEY = "navion-character-data-v1";
+const PUBLISHER_URL = "https://navion-character-publisher.danilargyll.workers.dev";
 let characters = [];
 const mediaFiles = new Map();
 const $ = (selector, root=document) => root.querySelector(selector);
@@ -97,6 +98,15 @@ function initializeCharacterEditor() {
     const form=$("#characterForm");
     if (!form) return;
     const select=$("#characterSelect"), status=$("#characterEditorStatus");
+    const publishBox=document.createElement("div");
+    publishBox.className="character-editor-publisher";
+    publishBox.innerHTML='<label>Пароль публикации<input type="password" class="publisher-password" autocomplete="current-password" placeholder="Пароль Cloudflare Worker"></label><div class="character-editor-actions"><button type="button" class="character-editor-action publisher-login">Войти для публикации</button><button type="button" class="character-editor-action publisher-submit">Опубликовать на сайте</button></div><p class="publisher-status" role="status">Для публикации войдите с отдельным паролем Worker.</p>';
+    form.appendChild(publishBox);
+    const publisherPassword=$(".publisher-password",publishBox);
+    const publisherStatus=$(".publisher-status",publishBox);
+    const publisherLogin=$(".publisher-login",publishBox);
+    const publisherSubmit=$(".publisher-submit",publishBox);
+    let publisherAuthenticated=false;
     const fields=["name","description","page","portrait","musicTitle","music","info","abilities","spoiler"];
     let activeId=null;
     function populate(person) {
@@ -111,7 +121,8 @@ function initializeCharacterEditor() {
     }
     select.addEventListener("change",()=>populate(characters.find(p=>p.id===select.value)));
     $("#characterNew").addEventListener("click",()=>{
-        const person={id:"new-character-"+Date.now(),name:"Новый персонаж",description:"",page:"",portrait:"",musicTitle:"",music:"",info:"",abilities:"",spoiler:""};
+        const newId="new-character-"+Date.now();
+        const person={id:newId,name:"Новый персонаж",description:"",page:"character.html?id="+encodeURIComponent(newId),portrait:"",musicTitle:"",music:"",info:"",abilities:"",spoiler:""};
         characters.push(person); refreshList(); populate(person); status.textContent="Новая карта создана. Заполните поля и сохраните.";
     });
     form.addEventListener("submit",event=>{
@@ -120,9 +131,10 @@ function initializeCharacterEditor() {
         if(!person)return;
         fields.forEach(key=>person[key]=form.elements[key].value.trim());
         if(!person.id || person.id.startsWith("new-character-")){
-            const slug=(person.name.toLowerCase().replace(/[^a-zа-яё0-9]+/gi,"-").replace(/^-|-$/g,"")||"character");
+            const transliteration={"а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"e","ж":"zh","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"h","ц":"ts","ч":"ch","ш":"sh","щ":"shch","ъ":"","ы":"y","ь":"","э":"e","ю":"yu","я":"ya"};
+            const slug=(person.name.toLowerCase().split("").map(ch=>transliteration[ch]??ch).join("").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"character");
             person.id=slug;
-            if(!person.page) person.page="character.html?id="+encodeURIComponent(slug);
+            person.page="character.html?id="+encodeURIComponent(slug);
         }
         try{localStorage.setItem(STORAGE_KEY,JSON.stringify(characters));status.textContent="Сохранено локально. Для публикации экспортируйте JSON и медиафайлы."; }
         catch(error){status.textContent="Не удалось сохранить: возможно, переполнено хранилище браузера.";}
@@ -131,8 +143,8 @@ function initializeCharacterEditor() {
     [["characterPortraitFile","portrait","images/"],["characterMusicFile","music","music/"]].forEach(([inputId,key,folder])=>{
         $("#"+inputId).addEventListener("change",event=>{
             const file=event.target.files[0]; if(!file)return;
-            mediaFiles.set(activeId+":"+key,file);
             form.elements[key].value=folder+file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
+            mediaFiles.set(form.elements[key].value,file);
             status.textContent="Файл выбран: "+file.name+". Он будет скачан отдельно при экспорте.";
         });
     });
@@ -144,6 +156,64 @@ function initializeCharacterEditor() {
         status.textContent="Экспорт запущен. Загрузите characters.json в папку data/, а медиафайлы — в images/ и music/.";
     });
     refreshList();
+
+    publisherLogin.addEventListener("click", async () => {
+        const password=publisherPassword.value;
+        if(!password){publisherStatus.textContent="Введите пароль публикации.";return;}
+        publisherLogin.disabled=true;
+        publisherStatus.textContent="Проверяем доступ…";
+        try{
+            const response=await fetch(PUBLISHER_URL+"/login",{
+                method:"POST",credentials:"include",
+                headers:{"content-type":"application/json"},
+                body:JSON.stringify({password})
+            });
+            const result=await response.json().catch(()=>({}));
+            if(!response.ok) throw new Error(result.error||("HTTP "+response.status));
+            publisherAuthenticated=true;
+            publisherPassword.value="";
+            publisherStatus.textContent="Доступ для публикации получен. Теперь можно публиковать карты.";
+        }catch(error){
+            publisherStatus.textContent="Не удалось войти: "+error.message;
+        }finally{publisherLogin.disabled=false;}
+    });
+
+    async function fileAsBase64(file){
+        return new Promise((resolve,reject)=>{
+            const reader=new FileReader();
+            reader.onload=()=>resolve(String(reader.result).split(",")[1]||"");
+            reader.onerror=()=>reject(new Error("Не удалось прочитать файл "+file.name));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    publisherSubmit.addEventListener("click", async () => {
+        if(!publisherAuthenticated){
+            publisherStatus.textContent="Сначала нажмите «Войти для публикации».";
+            return;
+        }
+        // Сохраняем текущую форму тем же способом, что и обычная кнопка.
+        if(!form.reportValidity()) return;
+        form.requestSubmit();
+        publisherSubmit.disabled=true;
+        publisherStatus.textContent="Подготавливаем персонажей и медиафайлы…";
+        try{
+            const media=[];
+            for(const [path,file] of mediaFiles.entries()){
+                media.push({path,base64:await fileAsBase64(file)});
+            }
+            const response=await fetch(PUBLISHER_URL+"/publish",{
+                method:"POST",credentials:"include",
+                headers:{"content-type":"application/json"},
+                body:JSON.stringify({characters,media})
+            });
+            const result=await response.json().catch(()=>({}));
+            if(!response.ok) throw new Error(result.error||("HTTP "+response.status));
+            publisherStatus.textContent="Опубликовано. Карточек: "+result.published+", медиафайлов: "+result.media+". GitHub Pages обновится после сборки.";
+        }catch(error){
+            publisherStatus.textContent="Ошибка публикации: "+error.message;
+        }finally{publisherSubmit.disabled=false;}
+    });
 }
 function downloadBlob(blob,name){
     const url=URL.createObjectURL(blob),a=document.createElement("a");
