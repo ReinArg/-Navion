@@ -165,6 +165,7 @@
 
     <!-- Скрытая среда автора -->
 <div class="author-world" id="authorWorld" aria-hidden="true">
+    <div class="author-background" aria-hidden="true"></div>
 
     <div class="author-sky"></div>
 
@@ -220,6 +221,12 @@
    <script>
 const authorSpark = document.querySelector(".author-spark");
 const authorWorld = document.getElementById("authorWorld");
+
+// Загружаем иллюстрацию авторского мира до её показа.
+const authorBackgroundImage = new Image();
+authorBackgroundImage.onload = () => authorWorld.classList.add("has-author-background");
+authorBackgroundImage.src = "images/author-world.png";
+
 const closeButton = document.querySelector(".author-close");
 const loginForm = document.getElementById("authorLoginForm");
 const loginMessage = document.getElementById("authorLoginMessage");
