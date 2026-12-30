@@ -94,7 +94,7 @@ export default {
       if (response.status === 404) return json({items:[]},200,headers);
       if (!response.ok) return json({error:"Не удалось прочитать материалы разделов."},502,headers);
       const file = await response.json();
-      const decoded = atob(file.content.replace(/\\s/g, ""));
+      const decoded = atob(file.content.replace(/\s/g, ""));
       const bytes = Uint8Array.from(decoded, c => c.charCodeAt(0));
       const data = JSON.parse(new TextDecoder().decode(bytes));
       return json({items:Array.isArray(data) ? data : []},200,headers);
@@ -115,7 +115,7 @@ export default {
         ids.add(item.id);
       }
       try {
-        await githubPut(env,"data/node-sections.json",utf8(JSON.stringify(body.items,null,2)+"\\n"),"Publish navigation node sections");
+        await githubPut(env,"data/node-sections.json",utf8(JSON.stringify(body.items,null,2)+"\n"),"Publish navigation node sections");
         return json({ok:true,published:body.items.length},200,headers);
       } catch (error) {
         return json({error:String(error.message || error)},502,headers);
