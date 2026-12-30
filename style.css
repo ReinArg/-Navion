@@ -3202,3 +3202,91 @@ details.spoiler[open] > .spoiler-content {
     background: rgba(190, 194, 194, .5);
     border-color: #e0cb91;
 }
+
+
+/* Более плотное серебро и внутренняя двойная окантовка авторских карточек и окон. */
+.author-dashboard-nav .author-tab {
+    position: relative;
+    background: linear-gradient(
+        135deg,
+        rgba(190, 194, 196, .68) 0%,
+        rgba(111, 116, 119, .62) 52%,
+        rgba(70, 74, 77, .68) 100%
+    );
+}
+.author-dashboard-nav .author-tab::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 2px solid rgba(218, 210, 185, .78);
+    pointer-events: none;
+    z-index: 1;
+}
+.author-dashboard-nav .author-tab:hover {
+    background: linear-gradient(
+        135deg,
+        rgba(211, 214, 215, .76) 0%,
+        rgba(135, 140, 142, .68) 52%,
+        rgba(83, 87, 89, .72) 100%
+    );
+}
+.author-dashboard-nav .author-tab-center {
+    background: linear-gradient(
+        135deg,
+        rgba(202, 205, 205, .72) 0%,
+        rgba(126, 130, 130, .66) 55%,
+        rgba(76, 79, 79, .7) 100%
+    );
+}
+.author-dashboard-nav .author-tab-center:hover {
+    background: linear-gradient(
+        135deg,
+        rgba(218, 220, 219, .8) 0%,
+        rgba(145, 148, 146, .72) 55%,
+        rgba(88, 91, 89, .74) 100%
+    );
+}
+
+.author-dashboard-content,
+.author-editor {
+    position: relative;
+    overflow: hidden;
+}
+.author-dashboard-content {
+    background: rgba(167, 172, 174, .52);
+}
+.author-editor {
+    background: rgba(151, 157, 159, .52);
+}
+.author-dashboard-content::before,
+.author-editor::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 2px solid rgba(218, 210, 185, .78);
+    pointer-events: none;
+    z-index: 2;
+}
+.author-dashboard-content > *,
+.author-editor > * {
+    position: relative;
+    z-index: 1;
+}
+.author-editor-toolbar {
+    background: rgba(205, 208, 208, .52);
+}
+.author-editor-toolbar button {
+    background: rgba(103, 109, 111, .6);
+}
+.author-editor-area {
+    background: rgba(72, 78, 80, .5);
+}
+.author-editor-status {
+    background: rgba(190, 194, 194, .5);
+}
+.author-dashboard-back {
+    background: rgba(150, 155, 156, .54);
+}
+.author-dashboard-back:hover {
+    background: rgba(190, 194, 194, .62);
+}
