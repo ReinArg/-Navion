@@ -3102,3 +3102,103 @@ details.spoiler[open] > .spoiler-content {
         min-height: 136px;
     }
 }
+
+
+/* Серебристые полупрозрачные поверхности карточек и внутренних окон. */
+.author-dashboard-nav .author-tab {
+    color: #f7f7f4;
+    background: linear-gradient(
+        135deg,
+        rgba(190, 194, 196, .48) 0%,
+        rgba(111, 116, 119, .42) 52%,
+        rgba(70, 74, 77, .48) 100%
+    );
+    border: 1px solid #c9b77f;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+.author-dashboard-nav .author-tab:hover {
+    background: linear-gradient(
+        135deg,
+        rgba(211, 214, 215, .58) 0%,
+        rgba(135, 140, 142, .5) 52%,
+        rgba(83, 87, 89, .56) 100%
+    );
+    border-color: #e0cb91;
+}
+.author-dashboard-nav .author-tab-center {
+    background: linear-gradient(
+        135deg,
+        rgba(202, 205, 205, .54) 0%,
+        rgba(126, 130, 130, .46) 55%,
+        rgba(76, 79, 79, .5) 100%
+    );
+    border-color: #d7c38a;
+}
+.author-dashboard-nav .author-tab-center:hover {
+    background: linear-gradient(
+        135deg,
+        rgba(218, 220, 219, .62) 0%,
+        rgba(145, 148, 146, .54) 55%,
+        rgba(88, 91, 89, .58) 100%
+    );
+}
+.author-card-kicker { color: #f0d99a; opacity: 1; }
+.author-card-title { color: #ffffff; opacity: 1; }
+.author-card-description { color: #f4f4f1; opacity: 1; }
+
+.author-dashboard-content {
+    color: #ffffff;
+    background: rgba(167, 172, 174, .34);
+    border: 1px solid #c9b77f;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+.author-dashboard-content h3,
+.author-dashboard-content h4,
+.author-dashboard-content p,
+.author-dashboard-content label {
+    color: #ffffff;
+    opacity: 1;
+}
+.author-editor {
+    color: #ffffff;
+    background: rgba(151, 157, 159, .34);
+    border: 1px solid #c9b77f;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+.author-editor-toolbar {
+    color: #ffffff;
+    background: rgba(205, 208, 208, .38);
+    border-bottom: 1px solid #c9b77f;
+}
+.author-editor-toolbar button {
+    color: #ffffff;
+    background: rgba(103, 109, 111, .48);
+    border: 1px solid #c9b77f;
+}
+.author-editor-area {
+    color: #ffffff;
+    background: rgba(72, 78, 80, .38);
+    opacity: 1;
+}
+.author-editor-area:empty::before {
+    color: rgba(255,255,255,.82);
+    opacity: 1;
+}
+.author-editor-status {
+    color: #ffffff;
+    background: rgba(190, 194, 194, .36);
+    border-top: 1px solid #c9b77f;
+    opacity: 1;
+}
+.author-dashboard-back {
+    color: #ffffff;
+    background: rgba(150, 155, 156, .4);
+    border: 1px solid #c9b77f;
+}
+.author-dashboard-back:hover {
+    background: rgba(190, 194, 194, .5);
+    border-color: #e0cb91;
+}
