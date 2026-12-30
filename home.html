@@ -640,7 +640,21 @@ loginForm.addEventListener("submit", async (event) => {
         dashboard.classList.add("is-entering");
         loginMessage.textContent = "";
         passwordInput.value = "";
-        activateAuthorTab("diary");
+        // После входа всегда показываем главную сетку карточек.
+        const navigation = dashboard.querySelector(".author-dashboard-nav");
+        const content = document.getElementById("authorDashboardContent");
+        const backButton = document.getElementById("authorDashboardBack");
+        navigation.hidden = false;
+        content.hidden = true;
+        backButton.hidden = true;
+        document.querySelectorAll(".author-tab-panel").forEach((panel) => {
+            panel.hidden = true;
+            panel.classList.remove("is-active");
+        });
+        document.querySelectorAll(".author-tab").forEach((button) => {
+            button.classList.remove("is-active");
+            button.setAttribute("aria-selected", "false");
+        });
     } catch (error) {
         loginMessage.textContent = error.message || "Не удалось проверить пароль.";
         passwordInput.select();
