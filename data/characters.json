@@ -521,8 +521,8 @@
   },
   {
     "id": "lich",
-    "name": "Лич",
-    "displayName": "---------",
+    "name": "------------",
+    "displayName": "Лич",
     "description": "Древнее существо леса.",
     "page": "character.html?id=lich",
     "portrait": "",
