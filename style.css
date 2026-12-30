@@ -2729,3 +2729,57 @@ details.spoiler[open] > .spoiler-content {
         min-height: 100px;
     }
 }
+
+
+/* Авторская панель: четыре карточки по углам вокруг центральной карты персонажей. */
+.author-dashboard-nav {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
+    grid-template-rows: repeat(3, minmax(112px, auto));
+    grid-template-areas:
+        "notes . plot"
+        ". characters ."
+        "plan . diary";
+    gap: 14px;
+    max-width: 860px;
+}
+
+.author-dashboard-nav .author-tab[data-author-tab="notes"] { grid-area: notes; }
+.author-dashboard-nav .author-tab[data-author-tab="plot"] { grid-area: plot; }
+.author-dashboard-nav .author-tab[data-author-tab="plan"] { grid-area: plan; }
+.author-dashboard-nav .author-tab[data-author-tab="diary"] { grid-area: diary; }
+.author-dashboard-nav .author-tab[data-author-tab="characters"] { grid-area: characters; }
+
+.author-dashboard-nav .author-tab-center {
+    min-height: 142px;
+    align-self: center;
+}
+
+@media (max-width: 760px) {
+    .author-dashboard-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        grid-template-areas:
+            "notes plot"
+            "characters characters"
+            "plan diary";
+        max-width: 620px;
+    }
+    .author-dashboard-nav .author-tab-center {
+        min-height: 108px;
+    }
+}
+
+@media (max-width: 420px) {
+    .author-dashboard-nav {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "notes plot"
+            "characters characters"
+            "plan diary";
+    }
+    .author-dashboard-nav .author-tab,
+    .author-dashboard-nav .author-tab-center {
+        min-height: 94px;
+        padding: 11px;
+    }
+}
