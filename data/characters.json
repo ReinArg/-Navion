@@ -128,5 +128,31 @@
     "info": "",
     "abilities": "",
     "spoiler": "Пошёл против пробудившегося божества, но пал велением старости"
+  },
+  {
+    "id": "galleus-barno",
+    "name": "Галлеус Барно",
+    "displayName": "Галлеус",
+    "description": "Сын барона, ученик магической академии в столице",
+    "page": "character.html?id=galleus-barno",
+    "portrait": "",
+    "musicTitle": "",
+    "music": "",
+    "info": "",
+    "abilities": "",
+    "spoiler": ""
+  },
+  {
+    "id": "merse",
+    "name": "Мерсье",
+    "displayName": "Мерсье",
+    "description": "Лорд церковного предела.",
+    "page": "character.html?id=merse",
+    "portrait": "",
+    "musicTitle": "",
+    "music": "",
+    "info": "",
+    "abilities": "",
+    "spoiler": "Истинный правитель Пепельного Предела, бог пепла, один из ответственных за катаклизма в эпоху Апостата."
   }
 ]
