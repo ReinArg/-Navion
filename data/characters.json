@@ -222,8 +222,8 @@
   },
   {
     "id": "arhiepiskop-esantik",
-    "name": "Архиепископ Есантик",
-    "displayName": "Есантик Кирхке",
+    "name": "Есантик Кирхке",
+    "displayName": "Архиепископ Есантик",
     "description": "Архиепископ Священной Империи, столицы Артлиен",
     "page": "character.html?id=arhiepiskop-esantik",
     "portrait": "",
