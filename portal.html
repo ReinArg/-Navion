@@ -489,10 +489,11 @@
             document.body.classList.remove("portal-window-active");
         }
 
-        loadPublishedEntries();
+        const publishedEntriesReady = loadPublishedEntries();
 
         document.querySelectorAll(".portal-card[data-panel]").forEach(card => {
-            card.addEventListener("click", () => {
+            card.addEventListener("click", async () => {
+                await publishedEntriesReady;
                 const key = card.dataset.panel;
                 const section = sections[key];
                 if (!section) return;
