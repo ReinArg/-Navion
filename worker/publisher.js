@@ -87,6 +87,40 @@ export default {
     if (url.pathname === "/logout" && request.method === "POST") {
       return json({ok:true},200,{...headers,"set-cookie":"navion_session=; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=0"});
     }
+    if (url.pathname === "/sections" && request.method === "GET") {
+      const response = await fetch("https://api.github.com/repos/" + env.GITHUB_OWNER + "/" + env.GITHUB_REPO + "/contents/data/node-sections.json?ref=" + encodeURIComponent(env.GITHUB_BRANCH || "main"), {
+        headers: { authorization: "Bearer " + env.GITHUB_TOKEN, accept: "application/vnd.github+json", "x-github-api-version":"2022-11-28", "user-agent":"Navion-Character-Publisher" }
+      });
+      if (response.status === 404) return json({items:[]},200,headers);
+      if (!response.ok) return json({error:"Не удалось прочитать материалы разделов."},502,headers);
+      const file = await response.json();
+      const decoded = atob(file.content.replace(/\s/g, ""));
+      const bytes = Uint8Array.from(decoded, c => c.charCodeAt(0));
+      const data = JSON.parse(new TextDecoder().decode(bytes));
+      return json({items:Array.isArray(data) ? data : []},200,headers);
+    }
+    if (url.pathname === "/sections" && request.method === "POST") {
+      if (!await validSession(request,env)) return json({error:"Требуется повторный вход для публикации."},401,headers);
+      const body = await request.json().catch(()=>null);
+      if (!body || !Array.isArray(body.items) || body.items.length > 500) return json({error:"Некорректный список вкладок."},400,headers);
+      const allowed = new Set(["relations","countries","organizations","races"]);
+      const ids = new Set();
+      for (const item of body.items) {
+        if (!item || !/^[a-z0-9-]{1,80}$/.test(item.id || "") || ids.has(item.id) ||
+            !allowed.has(item.section) || typeof item.title !== "string" || !item.title.trim() || item.title.length > 100 ||
+            typeof item.description !== "string" || !item.description.trim() || item.description.length > 2500 ||
+            (item.imageUrl !== undefined && (item.section !== "countries" || typeof item.imageUrl !== "string" || item.imageUrl.length > 1000 || !/^https:\/\//i.test(item.imageUrl)))) {
+          return json({error:"Проверьте раздел, название, описание и ссылку на иллюстрацию."},400,headers);
+        }
+        ids.add(item.id);
+      }
+      try {
+        await githubPut(env,"data/node-sections.json",utf8(JSON.stringify(body.items,null,2)+"\n"),"Publish navigation node sections");
+        return json({ok:true,published:body.items.length},200,headers);
+      } catch (error) {
+        return json({error:String(error.message || error)},502,headers);
+      }
+    }
     if (url.pathname !== "/publish" || request.method !== "POST") return json({error:"Not found"},404,headers);
     if (!await validSession(request,env)) return json({error:"Требуется повторный вход для публикации."},401,headers);
     const body = await request.json().catch(()=>null);
