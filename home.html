@@ -194,7 +194,7 @@
             <form id="authorLoginForm">
                 <label for="authorPassword">Пароль доступа</label>
                 <input
-                    type="text"
+                    type="password"
                     id="authorPassword"
                     placeholder="Введите пароль"
                     autocomplete="current-password"
@@ -608,9 +608,17 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
-// Единая авторизация авторской панели и публикации персонажей.
-const AUTHOR_PUBLISHER_URL =
-    "https://navion-character-publisher.danilargyll.workers.dev";
+// Локальная проверка пароля авторской панели (как в прежней версии).
+const AUTHOR_PASSWORD_HASH =
+    "9cc91447980e742585bd4fc726050a876687fd60e285ef03f14d262126572a2d";
+
+async function sha256(value) {
+    const bytes = new TextEncoder().encode(value);
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    return Array.from(new Uint8Array(digest))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+}
 
 loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -621,15 +629,11 @@ loginForm.addEventListener("submit", async (event) => {
     loginMessage.textContent = "Проверка доступа…";
 
     try {
-        const response = await fetch(AUTHOR_PUBLISHER_URL + "/login", {
-            method: "POST",
-            credentials: "include",
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ password: passwordInput.value })
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok) {
-            throw new Error(result.error || "Неверный пароль.");
+        const enteredHash = await sha256(passwordInput.value);
+        if (enteredHash !== AUTHOR_PASSWORD_HASH) {
+            loginMessage.textContent = "Неверный пароль.";
+            passwordInput.select();
+            return;
         }
 
         document.getElementById("authorLoginView").hidden = true;
