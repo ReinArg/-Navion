@@ -212,34 +212,35 @@
             </div>
 
             <nav class="author-dashboard-nav" aria-label="Разделы разработчика">
-                <button type="button" class="author-tab author-tab-featured is-active" data-author-tab="diary">
+                <button type="button" class="author-tab" data-author-tab="diary" aria-selected="false">
                     <span class="author-card-kicker">ЗАПИСИ</span>
                     <span class="author-card-title">Дневник разработчика</span>
                     <span class="author-card-description">Хронология работы и заметки о процессе создания мира.</span>
                 </button>
-                <button type="button" class="author-tab" data-author-tab="notes">
+                <button type="button" class="author-tab" data-author-tab="notes" aria-selected="false">
                     <span class="author-card-kicker">МАТЕРИАЛЫ</span>
                     <span class="author-card-title">Заметки разработчика</span>
                     <span class="author-card-description">Идеи, мысли и отдельные сведения.</span>
                 </button>
-                <button type="button" class="author-tab" data-author-tab="plan">
+                <button type="button" class="author-tab" data-author-tab="plan" aria-selected="false">
                     <span class="author-card-kicker">РАБОТА</span>
                     <span class="author-card-title">План</span>
                     <span class="author-card-description">Задачи и дальнейшие этапы.</span>
                 </button>
-                <button type="button" class="author-tab" data-author-tab="plot">
+                <button type="button" class="author-tab" data-author-tab="plot" aria-selected="false">
                     <span class="author-card-kicker">СЮЖЕТ</span>
                     <span class="author-card-title">Структура сюжета</span>
                     <span class="author-card-description">Связи событий и устройство повествования.</span>
                 </button>
-                <button type="button" class="author-tab" data-author-tab="characters">
+                <button type="button" class="author-tab author-tab-center" data-author-tab="characters" aria-selected="false">
                     <span class="author-card-kicker">ДОСЬЕ</span>
                     <span class="author-card-title">Карты персонажей</span>
                     <span class="author-card-description">Создание и редактирование персонажей.</span>
                 </button>
             </nav>
 
-            <div class="author-dashboard-content">
+            <button type="button" class="author-dashboard-back" id="authorDashboardBack" hidden>← Ко всем разделам</button>
+            <div class="author-dashboard-content" id="authorDashboardContent" hidden>
                 <section class="author-tab-panel is-active" data-author-panel="diary">
                     <h3>Дневник разработчика</h3>
                     <div class="author-editor" data-editor="diary">
@@ -650,10 +651,18 @@ loginForm.addEventListener("submit", async (event) => {
 
 // Переключение разделов авторского интерфейса.
 function activateAuthorTab(tabName) {
+    const dashboard = document.getElementById("authorDashboard");
+    const navigation = dashboard.querySelector(".author-dashboard-nav");
+    const content = document.getElementById("authorDashboardContent");
+    const backButton = document.getElementById("authorDashboardBack");
+
+    navigation.hidden = true;
+    content.hidden = false;
+    backButton.hidden = false;
+
     document.querySelectorAll(".author-tab").forEach((button) => {
-        const active = button.dataset.authorTab === tabName;
-        button.classList.toggle("is-active", active);
-        button.setAttribute("aria-selected", String(active));
+        button.classList.remove("is-active");
+        button.setAttribute("aria-selected", "false");
     });
 
     document.querySelectorAll(".author-tab-panel").forEach((panel) => {
@@ -667,6 +676,12 @@ document.querySelectorAll(".author-tab").forEach((button) => {
     button.addEventListener("click", () => {
         activateAuthorTab(button.dataset.authorTab);
     });
+});
+
+document.getElementById("authorDashboardBack").addEventListener("click", () => {
+    document.querySelector(".author-dashboard-nav").hidden = false;
+    document.getElementById("authorDashboardContent").hidden = true;
+    document.getElementById("authorDashboardBack").hidden = true;
 });
 
 // Редакторы разделов: автосохранение в локальном хранилище браузера.
