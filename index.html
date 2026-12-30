@@ -39,16 +39,55 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101116}
  let initial=new URL(requested,base);
  if(initial.origin!==location.origin||!initial.pathname.startsWith(base.pathname)) initial=new URL("home.html",base);
  frame.src=initial.href;
- audio.volume=Number(volume.value);
+ let audioContext=null, volumeGain=null, filter=null, harshnessFilter=null, softCompressor=null;
+ function prepareSoftAudio(){
+  if(audioContext || !window.AudioContext) return;
+  try{
+   audioContext=new AudioContext();
+   const source=audioContext.createMediaElementSource(audio);
+   filter=audioContext.createBiquadFilter();
+   filter.type="lowpass";
+   filter.frequency.value=9000;
+   filter.Q.value=0.55;
+   harshnessFilter=audioContext.createBiquadFilter();
+   harshnessFilter.type="peaking";
+   harshnessFilter.frequency.value=3200;
+   harshnessFilter.Q.value=0.85;
+   harshnessFilter.gain.value=-2.5;
+   softCompressor=audioContext.createDynamicsCompressor();
+   softCompressor.threshold.value=-22;
+   softCompressor.knee.value=18;
+   softCompressor.ratio.value=2.2;
+   softCompressor.attack.value=0.025;
+   softCompressor.release.value=0.28;
+   volumeGain=audioContext.createGain();
+   source.connect(filter);
+   filter.connect(harshnessFilter);
+   harshnessFilter.connect(softCompressor);
+   softCompressor.connect(volumeGain);
+   volumeGain.connect(audioContext.destination);
+   audio.volume=1;
+   volumeGain.gain.value=Number(volume.value);
+  }catch(error){
+   console.warn("Мягкая обработка звука недоступна:",error);
+   audioContext=null;
+   audio.volume=Number(volume.value);
+  }
+ }
  play.addEventListener("click",async()=>{
   if(audio.paused){
-   try{await audio.play();play.textContent="Ⅱ";play.setAttribute("aria-label","Пауза");}
+   try{
+    prepareSoftAudio();
+    if(audioContext && audioContext.state==="suspended") await audioContext.resume();
+    await audio.play();
+    play.textContent="Ⅱ";play.setAttribute("aria-label","Пауза");
+   }
    catch(error){console.warn("Браузер не разрешил воспроизведение:",error);}
   }else{audio.pause();play.textContent="▶";play.setAttribute("aria-label","Воспроизвести");}
  });
  audio.addEventListener("pause",()=>{play.textContent="▶";play.setAttribute("aria-label","Воспроизвести");});
  audio.addEventListener("play",()=>{play.textContent="Ⅱ";play.setAttribute("aria-label","Пауза");});
- volume.addEventListener("input",()=>{audio.volume=Number(volume.value);});
+ volume.addEventListener("input",()=>{if(volumeGain) volumeGain.gain.setTargetAtTime(Number(volume.value),audioContext.currentTime,0.04);else audio.volume=Number(volume.value);});
  window.addEventListener("message",event=>{
   if(event.origin!==location.origin||event.source!==frame.contentWindow||!event.data||event.data.type!=="navion-page")return;
   const page=String(event.data.page||"home.html");
