@@ -226,30 +226,94 @@
         }
 
         .portal-window-content {
-            min-height: 300px;
             margin-top: 32px;
-            padding: 24px;
-            border: 1px solid rgba(201, 155, 112, 0.18);
-            background: rgba(8, 10, 15, 0.24);
         }
 
         .portal-window-content-label {
+            margin-bottom: 15px;
             color: #c1a17f;
             font-size: 11px;
             letter-spacing: 2px;
             text-transform: uppercase;
         }
 
-        .portal-window-empty {
-            min-height: 230px;
+        .portal-entry {
+            min-height: 150px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            align-items: center;
+            gap: 24px;
+            margin-top: 14px;
+            padding: 25px 28px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(201, 155, 112, 0.22);
+            background: linear-gradient(110deg, rgba(55, 51, 51, 0.72), rgba(31, 32, 38, 0.82));
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.018);
+        }
+
+        .portal-entry::before {
+            content: "";
+            position: absolute;
+            inset: 12px auto 12px 0;
+            width: 2px;
+            background: linear-gradient(transparent, rgba(201, 155, 112, 0.65), transparent);
+        }
+
+        .portal-entry h3 {
+            margin-bottom: 10px;
+            color: #e8dfd3;
+            font-family: Georgia, serif;
+            font-size: 22px;
+            font-weight: normal;
+            letter-spacing: 0.4px;
+        }
+
+        .portal-entry p {
+            max-width: 680px;
+            color: #aaa9ad;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .portal-entry-placeholder {
+            color: #777780;
+            font-style: italic;
+        }
+
+        .portal-entry--country {
+            grid-template-columns: minmax(0, 1fr) minmax(190px, 30%);
+        }
+
+        .portal-entry-illustration {
+            min-height: 132px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #777780;
+            padding: 16px;
+            border: 1px dashed rgba(201, 155, 112, 0.34);
+            background:
+                radial-gradient(ellipse at 50% 45%, rgba(201, 155, 112, 0.09), transparent 70%),
+                rgba(8, 10, 15, 0.2);
+            color: #8d8175;
             font-family: Georgia, serif;
-            font-size: 16px;
+            font-size: 13px;
             text-align: center;
-            line-height: 1.8;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 650px) {
+            .portal-entry {
+                padding: 22px 20px;
+            }
+
+            .portal-entry--country {
+                grid-template-columns: 1fr;
+            }
+
+            .portal-entry-illustration {
+                min-height: 160px;
+            }
         }
 
         body.portal-window-active {
@@ -350,7 +414,7 @@
         <p class="portal-window-description" id="portalWindowDescription"></p>
         <div class="portal-window-content">
             <div class="portal-window-content-label">Материалы раздела</div>
-            <div class="portal-window-empty">Здесь будет размещаться содержимое этого раздела.</div>
+            <div class="portal-entry-list" id="portalEntryList"></div>
         </div>
     </section>
 </div>
@@ -362,27 +426,37 @@
         const kicker = document.getElementById("portalWindowKicker");
         const title = document.getElementById("portalWindowTitle");
         const description = document.getElementById("portalWindowDescription");
+        const entryList = document.getElementById("portalEntryList");
 
         const sections = {
             relations: {
                 kicker: "01 / RELATIONS",
                 title: "Взаимосвязи",
-                description: "Досье, биографии, связи между персонажами и сведения о жителях мира."
+                description: "Досье, биографии, связи между персонажами и сведения о жителях мира.",
+                entryTitle: "Название материала",
+                entryDescription: "Здесь будет размещено описание персонажа или его связей с другими действующими лицами."
             },
             countries: {
                 kicker: "02 / COUNTRIES",
                 title: "Страны",
-                description: "Государства и территории: их история, устройство, культура и особенности."
+                description: "Государства и территории: их история, устройство, культура и особенности.",
+                entryTitle: "Название страны",
+                entryDescription: "Здесь можно описать историю, устройство, культуру и отличительные черты страны.",
+                illustration: true
             },
             organizations: {
                 kicker: "03 / ORGANIZATIONS",
                 title: "Организации",
-                description: "Объединения и структуры мира: цели, устройство, деятельность и участники."
+                description: "Объединения и структуры мира: цели, устройство, деятельность и участники.",
+                entryTitle: "Название организации",
+                entryDescription: "Здесь будет описание целей, внутренней структуры и деятельности организации."
             },
             races: {
                 kicker: "04 / RACES",
                 title: "Расы",
-                description: "Происхождение, особенности, разновидности и сведения о народах мира."
+                description: "Происхождение, особенности, разновидности и сведения о народах мира.",
+                entryTitle: "Название расы",
+                entryDescription: "Здесь можно разместить сведения о происхождении, особенностях и разновидностях народа."
             }
         };
 
@@ -400,6 +474,20 @@
                 kicker.textContent = section.kicker;
                 title.textContent = section.title;
                 description.textContent = section.description;
+                entryList.innerHTML = section.illustration
+                    ? `<article class="portal-entry portal-entry--country">
+                           <div>
+                               <h3>${section.entryTitle}</h3>
+                               <p class="portal-entry-placeholder">${section.entryDescription}</p>
+                           </div>
+                           <div class="portal-entry-illustration">Место для иллюстрации страны</div>
+                       </article>`
+                    : `<article class="portal-entry">
+                           <div>
+                               <h3>${section.entryTitle}</h3>
+                               <p class="portal-entry-placeholder">${section.entryDescription}</p>
+                           </div>
+                       </article>`;
                 backdrop.classList.add("is-open");
                 backdrop.setAttribute("aria-hidden", "false");
                 document.body.classList.add("portal-window-active");
