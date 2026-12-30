@@ -41,7 +41,7 @@
     </p>
 </section>
 
-<!-- Невидимая зона нажатия поверх самой верхней правой звезды -->
+<!-- Невидимая зона нажатия точно поверх самой верхней левой звезды -->
 <button
     id="author-star-trigger"
     type="button"
@@ -467,7 +467,7 @@ function restoreAuthorDisk() {
 }
 
 // Начало перехода
-// Нажатие на крайнюю верхнюю правую звезду открывает ту же панель автора.
+// Нажатие на крайнюю верхнюю левую звезду открывает конфигуратор автора.
 document.getElementById("author-star-trigger").addEventListener("click", (event) => {
     event.preventDefault();
     if (opening) return;
