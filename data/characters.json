@@ -583,5 +583,18 @@
     "info": "",
     "abilities": "",
     "spoiler": ""
+  },
+  {
+    "id": "premos",
+    "name": "Премос",
+    "displayName": "Премос",
+    "description": "Великий дух.",
+    "page": "character.html?id=premos",
+    "portrait": "",
+    "musicTitle": "",
+    "music": "",
+    "info": "",
+    "abilities": "",
+    "spoiler": ""
   }
 ]
