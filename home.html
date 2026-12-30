@@ -232,6 +232,11 @@
                     <span class="author-card-title">Структура сюжета</span>
                     <span class="author-card-description">Связи событий и устройство повествования.</span>
                 </button>
+                <button type="button" class="author-tab" data-author-tab="nodeMaterials" aria-selected="false">
+                    <span class="author-card-kicker">НАВИГАЦИЯ</span>
+                    <span class="author-card-title">Материалы узла</span>
+                    <span class="author-card-description">Добавление и управление вкладками в разделах узла.</span>
+                </button>
                 <button type="button" class="author-tab author-tab-center" data-author-tab="characters" aria-selected="false">
                     <span class="author-card-kicker">ДОСЬЕ</span>
                     <span class="author-card-title">Карты персонажей</span>
@@ -370,6 +375,37 @@
                         </form>
                     </div>
                     <p class="character-editor-note">Фото, музыка и текстовые изменения отправляются вместе с картой при публикации.</p>
+                </section>
+                <section class="author-tab-panel" data-author-panel="nodeMaterials" hidden>
+                    <h3>Материалы навигационного узла</h3>
+                    <p class="character-editor-note">Выберите раздел, задайте название и описание новой вкладки. Добавленные материалы появятся в соответствующем окне навигационного узла.</p>
+                    <form id="nodeMaterialForm" class="node-material-form">
+                        <label>Раздел
+                            <select name="section" required>
+                                <option value="relations">Взаимосвязи</option>
+                                <option value="countries">Страны</option>
+                                <option value="organizations">Организации</option>
+                                <option value="races">Расы</option>
+                            </select>
+                        </label>
+                        <label>Название вкладки
+                            <input name="title" maxlength="100" required placeholder="Например, Священная Империя">
+                        </label>
+                        <label>Описание
+                            <textarea name="description" rows="4" maxlength="2500" required placeholder="Добавьте описание материала..."></textarea>
+                        </label>
+                        <label class="node-material-image-field">Ссылка на иллюстрацию <span>(необязательно, для стран)</span>
+                            <input name="imageUrl" type="url" placeholder="https://...">
+                        </label>
+                        <div class="node-material-actions">
+                            <button type="submit" class="character-editor-action">Добавить вкладку</button>
+                            <p id="nodeMaterialStatus" role="status">Материалы загружаются после входа.</p>
+                        </div>
+                    </form>
+                    <div class="node-material-existing">
+                        <h4>Добавленные вкладки</h4>
+                        <div id="nodeMaterialList" aria-live="polite"></div>
+                    </div>
                 </section>
             </div>
         </div>
@@ -640,6 +676,7 @@ loginForm.addEventListener("submit", async (event) => {
         dashboard.classList.add("is-entering");
         loginMessage.textContent = "";
         passwordInput.value = "";
+        loadNodeMaterials();
         // После входа всегда показываем главную сетку карточек.
         const navigation = dashboard.querySelector(".author-dashboard-nav");
         const content = document.getElementById("authorDashboardContent");
@@ -661,6 +698,110 @@ loginForm.addEventListener("submit", async (event) => {
     } finally {
         submitButton.disabled = false;
     }
+});
+
+// Материалы навигационного узла: единый список публикуется через защищённый Worker.
+const NODE_SECTIONS = {
+    relations: "Взаимосвязи",
+    countries: "Страны",
+    organizations: "Организации",
+    races: "Расы"
+};
+let nodeMaterials = [];
+
+async function loadNodeMaterials() {
+    const status = document.getElementById("nodeMaterialStatus");
+    try {
+        const response = await fetch(AUTHOR_PUBLISHER_URL + "/sections", { credentials: "include" });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || "Не удалось загрузить материалы.");
+        nodeMaterials = Array.isArray(result.items) ? result.items : [];
+        renderNodeMaterials();
+        status.textContent = "Список материалов загружен.";
+    } catch (error) {
+        status.textContent = error.message || "Не удалось загрузить материалы.";
+    }
+}
+
+function renderNodeMaterials() {
+    const list = document.getElementById("nodeMaterialList");
+    list.replaceChildren();
+    if (!nodeMaterials.length) {
+        const empty = document.createElement("p");
+        empty.className = "node-material-empty";
+        empty.textContent = "Пока нет добавленных вкладок.";
+        list.append(empty);
+        return;
+    }
+    nodeMaterials.forEach(item => {
+        const row = document.createElement("article");
+        row.className = "node-material-row";
+        const details = document.createElement("div");
+        const section = document.createElement("small");
+        section.textContent = NODE_SECTIONS[item.section] || item.section;
+        const title = document.createElement("strong");
+        title.textContent = item.title;
+        const description = document.createElement("p");
+        description.textContent = item.description;
+        details.append(section, title, description);
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "node-material-remove";
+        remove.textContent = "Удалить";
+        remove.addEventListener("click", async () => {
+            if (!confirm("Удалить вкладку «" + item.title + "»?")) return;
+            const next = nodeMaterials.filter(entry => entry.id !== item.id);
+            await saveNodeMaterials(next, "Вкладка удалена.");
+        });
+        row.append(details, remove);
+        list.append(row);
+    });
+}
+
+async function saveNodeMaterials(items, successMessage) {
+    const status = document.getElementById("nodeMaterialStatus");
+    const submit = document.querySelector('#nodeMaterialForm button[type="submit"]');
+    status.textContent = "Сохранение…";
+    if (submit) submit.disabled = true;
+    try {
+        const response = await fetch(AUTHOR_PUBLISHER_URL + "/sections", {
+            method: "POST",
+            credentials: "include",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ items })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || "Не удалось сохранить материалы.");
+        nodeMaterials = items;
+        renderNodeMaterials();
+        status.textContent = successMessage;
+    } catch (error) {
+        status.textContent = error.message || "Ошибка сохранения.";
+    } finally {
+        if (submit) submit.disabled = false;
+    }
+}
+
+document.getElementById("nodeMaterialForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    const section = String(values.get("section") || "");
+    const title = String(values.get("title") || "").trim();
+    const description = String(values.get("description") || "").trim();
+    const imageUrl = String(values.get("imageUrl") || "").trim();
+    if (!NODE_SECTIONS[section] || !title || !description) return;
+    if (imageUrl && (section !== "countries" || !/^https:\/\//i.test(imageUrl))) {
+        document.getElementById("nodeMaterialStatus").textContent = "Иллюстрацию можно указать только для стран и только по HTTPS-ссылке.";
+        return;
+    }
+    const item = {
+        id: "entry-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
+        section, title, description,
+        ...(imageUrl ? { imageUrl } : {})
+    };
+    await saveNodeMaterials([...nodeMaterials, item], "Новая вкладка добавлена.");
+    if (document.getElementById("nodeMaterialStatus").textContent === "Новая вкладка добавлена.") form.reset();
 });
 
 // Переключение разделов авторского интерфейса.
