@@ -212,11 +212,31 @@
             </div>
 
             <nav class="author-dashboard-nav" aria-label="Разделы разработчика">
-                <button type="button" class="author-tab is-active" data-author-tab="diary">Дневник разработчика</button>
-                <button type="button" class="author-tab" data-author-tab="notes">Заметки разработчика</button>
-                <button type="button" class="author-tab" data-author-tab="plan">План</button>
-                <button type="button" class="author-tab" data-author-tab="plot">Структура сюжета</button>
-                <button type="button" class="author-tab" data-author-tab="characters">Карты персонажей</button>
+                <button type="button" class="author-tab author-tab-featured is-active" data-author-tab="diary">
+                    <span class="author-card-kicker">ЗАПИСИ</span>
+                    <span class="author-card-title">Дневник разработчика</span>
+                    <span class="author-card-description">Хронология работы и заметки о процессе создания мира.</span>
+                </button>
+                <button type="button" class="author-tab" data-author-tab="notes">
+                    <span class="author-card-kicker">МАТЕРИАЛЫ</span>
+                    <span class="author-card-title">Заметки разработчика</span>
+                    <span class="author-card-description">Идеи, мысли и отдельные сведения.</span>
+                </button>
+                <button type="button" class="author-tab" data-author-tab="plan">
+                    <span class="author-card-kicker">РАБОТА</span>
+                    <span class="author-card-title">План</span>
+                    <span class="author-card-description">Задачи и дальнейшие этапы.</span>
+                </button>
+                <button type="button" class="author-tab" data-author-tab="plot">
+                    <span class="author-card-kicker">СЮЖЕТ</span>
+                    <span class="author-card-title">Структура сюжета</span>
+                    <span class="author-card-description">Связи событий и устройство повествования.</span>
+                </button>
+                <button type="button" class="author-tab" data-author-tab="characters">
+                    <span class="author-card-kicker">ДОСЬЕ</span>
+                    <span class="author-card-title">Карты персонажей</span>
+                    <span class="author-card-description">Создание и редактирование персонажей.</span>
+                </button>
             </nav>
 
             <div class="author-dashboard-content">
