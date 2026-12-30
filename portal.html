@@ -141,6 +141,141 @@
             letter-spacing: 1px;
         }
 
+
+        .portal-card {
+            width: 100%;
+            color: inherit;
+            text-align: left;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .portal-card:focus-visible {
+            outline: 2px solid rgba(220, 166, 112, 0.8);
+            outline-offset: 4px;
+        }
+
+        .portal-window-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            background: rgba(5, 6, 10, 0.78);
+            backdrop-filter: blur(8px);
+        }
+
+        .portal-window-backdrop.is-open {
+            display: flex;
+        }
+
+        .portal-window {
+            width: min(900px, 100%);
+            max-height: min(82vh, 760px);
+            overflow: auto;
+            position: relative;
+            padding: clamp(25px, 5vw, 48px);
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(205, 119, 72, 0.13), transparent 58%),
+                linear-gradient(145deg, #242329, #171920 72%);
+            border: 1px solid rgba(201, 155, 112, 0.38);
+            box-shadow: 0 24px 90px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255,255,255,0.025);
+        }
+
+        .portal-window-close {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(201, 155, 112, 0.25);
+            background: rgba(255,255,255,0.025);
+            color: #d7b58b;
+            font-size: 23px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .portal-window-close:hover {
+            border-color: rgba(220, 166, 112, 0.7);
+            background: rgba(205, 119, 72, 0.1);
+        }
+
+        .portal-window-kicker {
+            color: #c58c69;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .portal-window h2 {
+            margin: 15px 48px 12px 0;
+            color: #eee5da;
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 5vw, 42px);
+            font-weight: normal;
+        }
+
+        .portal-window-description {
+            max-width: 650px;
+            color: #aaa9ad;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .portal-window-content {
+            min-height: 300px;
+            margin-top: 32px;
+            padding: 24px;
+            border: 1px solid rgba(201, 155, 112, 0.18);
+            background: rgba(8, 10, 15, 0.24);
+        }
+
+        .portal-window-content-label {
+            color: #c1a17f;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .portal-window-empty {
+            min-height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777780;
+            font-family: Georgia, serif;
+            font-size: 16px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        body.portal-window-active {
+            overflow: hidden;
+        }
+
+        @media (max-width: 650px) {
+            .portal-window-backdrop {
+                padding: 12px;
+            }
+
+            .portal-window {
+                max-height: 90vh;
+                padding: 28px 20px;
+            }
+
+            .portal-window-content {
+                min-height: 250px;
+                padding: 16px;
+            }
+
+            .portal-window-empty {
+                min-height: 190px;
+            }
+        }
+
         @media (max-width: 650px) {
             .portal-grid {
                 grid-template-columns: 1fr;
@@ -178,33 +313,111 @@
 
     <div class="portal-grid">
 
-        <a href="home.html#characters" class="portal-card">
+        <button type="button" class="portal-card" data-panel="relations">
             <small>01 / RELATIONS</small>
             <h2>Взаимосвязи</h2>
             <p>Досье, биографии и сведения о жителях мира.</p>
-        </a>
+        </button>
 
-        <a href="home.html#history" class="portal-card">
+        <button type="button" class="portal-card" data-panel="countries">
             <small>02 / COUNTRIES</small>
             <h2>Страны</h2>
-            <p>Эпохи, события и исторические периоды.</p>
-        </a>
+            <p>Государства, территории и сведения об их устройстве.</p>
+        </button>
 
-        <a href="home.html#world" class="portal-card">
+        <button type="button" class="portal-card" data-panel="organizations">
             <small>03 / ORGANIZATIONS</small>
             <h2>Организации</h2>
-            <p>Законы, фундаментальные концепции и устройство мира.</p>
-        </a>
+            <p>Объединения, их цели, структура и деятельность.</p>
+        </button>
 
-        <a href="library.html" class="portal-card">
+        <button type="button" class="portal-card" data-panel="races">
             <small>04 / RACES</small>
             <h2>Расы</h2>
-            <p>Материалы, тексты и дополнительные записи.</p>
-        </a>
+            <p>Происхождение, разновидности и особенности народов мира.</p>
+        </button>
 
     </div>
 
 </main>
+
+
+<div class="portal-window-backdrop" id="portalWindowBackdrop" aria-hidden="true">
+    <section class="portal-window" role="dialog" aria-modal="true" aria-labelledby="portalWindowTitle">
+        <button type="button" class="portal-window-close" id="portalWindowClose" aria-label="Закрыть окно">×</button>
+        <span class="portal-window-kicker" id="portalWindowKicker"></span>
+        <h2 id="portalWindowTitle"></h2>
+        <p class="portal-window-description" id="portalWindowDescription"></p>
+        <div class="portal-window-content">
+            <div class="portal-window-content-label">Материалы раздела</div>
+            <div class="portal-window-empty">Здесь будет размещаться содержимое этого раздела.</div>
+        </div>
+    </section>
+</div>
+
+<script>
+    (() => {
+        const backdrop = document.getElementById("portalWindowBackdrop");
+        const closeButton = document.getElementById("portalWindowClose");
+        const kicker = document.getElementById("portalWindowKicker");
+        const title = document.getElementById("portalWindowTitle");
+        const description = document.getElementById("portalWindowDescription");
+
+        const sections = {
+            relations: {
+                kicker: "01 / RELATIONS",
+                title: "Взаимосвязи",
+                description: "Досье, биографии, связи между персонажами и сведения о жителях мира."
+            },
+            countries: {
+                kicker: "02 / COUNTRIES",
+                title: "Страны",
+                description: "Государства и территории: их история, устройство, культура и особенности."
+            },
+            organizations: {
+                kicker: "03 / ORGANIZATIONS",
+                title: "Организации",
+                description: "Объединения и структуры мира: цели, устройство, деятельность и участники."
+            },
+            races: {
+                kicker: "04 / RACES",
+                title: "Расы",
+                description: "Происхождение, особенности, разновидности и сведения о народах мира."
+            }
+        };
+
+        function closeWindow() {
+            backdrop.classList.remove("is-open");
+            backdrop.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("portal-window-active");
+        }
+
+        document.querySelectorAll(".portal-card[data-panel]").forEach(card => {
+            card.addEventListener("click", () => {
+                const section = sections[card.dataset.panel];
+                if (!section) return;
+
+                kicker.textContent = section.kicker;
+                title.textContent = section.title;
+                description.textContent = section.description;
+                backdrop.classList.add("is-open");
+                backdrop.setAttribute("aria-hidden", "false");
+                document.body.classList.add("portal-window-active");
+                closeButton.focus();
+            });
+        });
+
+        closeButton.addEventListener("click", closeWindow);
+        backdrop.addEventListener("click", event => {
+            if (event.target === backdrop) closeWindow();
+        });
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && backdrop.classList.contains("is-open")) {
+                closeWindow();
+            }
+        });
+    })();
+</script>
 
 <footer class="portal-footer">
     NAVION ARCHIVE · ADDITIONAL INTERFACE
