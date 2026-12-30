@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Архив Навиона</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="images/favicon-main.svg">
     <link rel="icon" type="image/png" href="images/favicon.png">
     <script src="site-entry.js"></script>
 </head>
@@ -414,6 +415,11 @@
 
    <script>
 const authorSpark = document.querySelector(".author-spark");
+function notifyNavionView(view) {
+    if (window.parent !== window) {
+        window.parent.postMessage({ type: "navion-view", view }, location.origin);
+    }
+}
 const authorWorld = document.getElementById("authorWorld");
 
 // Загружаем иллюстрацию авторского мира до её показа.
@@ -517,6 +523,7 @@ function startAuthorTransition() {
     if (opening) return;
 
     opening = true;
+    notifyNavionView("configurator");
 
     authorWorld.classList.add("is-preparing");
     authorWorld.setAttribute("aria-hidden", "false");
@@ -630,6 +637,7 @@ function closeAuthorWorld() {
             loginMessage.textContent = "";
 
             opening = false;
+            notifyNavionView("home");
         }, 1000);
     }, 1600);
 }
