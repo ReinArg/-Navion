@@ -3452,3 +3452,120 @@ details.spoiler[open] > .spoiler-content {
         flex-direction: column;
     }
 }
+
+
+/* Единое оформление внутренних окон конфигуратора автора. */
+.author-dashboard-content,
+.author-editor,
+.character-editor-list,
+.character-editor-form,
+.character-dossier-editor,
+.character-dossier-section,
+.character-dossier-sidebar,
+.character-editor-meta,
+.node-material-form,
+.node-material-row {
+    color: #f7f7f4;
+    background: linear-gradient(
+        135deg,
+        rgba(184, 189, 190, .56) 0%,
+        rgba(112, 118, 120, .52) 54%,
+        rgba(65, 70, 72, .58) 100%
+    );
+    border: 1px solid rgba(201, 183, 127, .82);
+    border-radius: 2px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.author-dashboard-content {
+    background: linear-gradient(
+        135deg,
+        rgba(184, 189, 190, .42),
+        rgba(78, 84, 86, .48)
+    );
+}
+
+.author-editor {
+    overflow: hidden;
+}
+
+.author-editor-toolbar {
+    color: #fff;
+    background: rgba(205, 208, 208, .48);
+    border-bottom: 1px solid rgba(201, 183, 127, .72);
+}
+
+.author-editor-toolbar button {
+    color: #fff;
+    background: rgba(83, 90, 92, .58);
+    border: 1px solid rgba(201, 183, 127, .62);
+    border-radius: 2px;
+}
+
+.author-editor-area {
+    color: #fffefa;
+    background: rgba(48, 54, 56, .42);
+}
+
+.author-editor-status {
+    color: #fff;
+    background: rgba(174, 179, 180, .36);
+    border-top: 1px solid rgba(201, 183, 127, .62);
+}
+
+.character-editor-list,
+.character-editor-form,
+.character-dossier-editor,
+.character-dossier-section,
+.character-dossier-sidebar,
+.character-editor-meta {
+    padding: 16px;
+}
+
+.character-editor-list select,
+.character-editor-form input,
+.character-editor-form textarea,
+.node-material-form input,
+.node-material-form textarea,
+.node-material-form select {
+    color: #fffefa;
+    background: rgba(48, 54, 56, .72);
+    border: 1px solid rgba(201, 183, 127, .72);
+    border-radius: 2px;
+}
+
+.node-material-form {
+    padding: 22px;
+}
+
+.node-material-row {
+    padding: 16px 18px;
+}
+
+.node-material-remove,
+.character-editor-action {
+    color: #fffefa;
+    background: rgba(112, 105, 84, .48);
+    border: 1px solid rgba(201, 183, 127, .82);
+    border-radius: 2px;
+}
+
+.node-material-remove:hover,
+.character-editor-action:hover {
+    background: rgba(151, 139, 105, .58);
+    border-color: #e0cb91;
+}
+
+@media (max-width: 760px) {
+    .character-editor-list,
+    .character-editor-form,
+    .character-dossier-editor,
+    .character-dossier-section,
+    .character-dossier-sidebar,
+    .character-editor-meta,
+    .node-material-form {
+        padding: 13px;
+    }
+}
