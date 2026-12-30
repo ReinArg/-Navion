@@ -109,7 +109,7 @@ export default {
         if (!item || !/^[a-z0-9-]{1,80}$/.test(item.id || "") || ids.has(item.id) ||
             !allowed.has(item.section) || typeof item.title !== "string" || !item.title.trim() || item.title.length > 100 ||
             typeof item.description !== "string" || !item.description.trim() || item.description.length > 2500 ||
-            (item.imageUrl !== undefined && (item.section !== "countries" || typeof item.imageUrl !== "string" || item.imageUrl.length > 1000 || !/^https:\\/\\//i.test(item.imageUrl)))) {
+            (item.imageUrl !== undefined && (item.section !== "countries" || typeof item.imageUrl !== "string" || item.imageUrl.length > 1000 || !/^https:\/\//i.test(item.imageUrl)))) {
           return json({error:"Проверьте раздел, название, описание и ссылку на иллюстрацию."},400,headers);
         }
         ids.add(item.id);
