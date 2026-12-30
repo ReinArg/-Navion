@@ -3334,3 +3334,121 @@ details.spoiler[open] > .spoiler-content {
         linear-gradient(#ead9a8, #ead9a8) left bottom / 18px 1px no-repeat,
         linear-gradient(#ead9a8, #ead9a8) left bottom / 1px 18px no-repeat;
 }
+
+
+/* Конфигуратор: управление вкладками навигационного узла. */
+.author-dashboard-nav .author-tab[data-author-tab="nodeMaterials"] {
+    grid-area: nodeMaterials;
+}
+.author-dashboard-nav {
+    grid-template-areas:
+        "notes . plot"
+        ". characters ."
+        "plan . diary"
+        "nodeMaterials nodeMaterials nodeMaterials";
+}
+.node-material-form {
+    display: grid;
+    gap: 15px;
+    padding: 22px;
+    border: 1px solid rgba(201, 183, 127, .75);
+    background: rgba(57, 60, 59, .58);
+}
+.node-material-form label {
+    display: grid;
+    gap: 7px;
+    color: #fff !important;
+    font-size: 13px;
+}
+.node-material-form input,
+.node-material-form textarea,
+.node-material-form select {
+    width: 100%;
+    padding: 12px 14px;
+    color: #fff;
+    background: rgba(39, 42, 42, .88);
+    border: 1px solid rgba(201, 183, 127, .62);
+    border-radius: 2px;
+    font: inherit;
+}
+.node-material-form input:focus,
+.node-material-form textarea:focus,
+.node-material-form select:focus {
+    outline: 2px solid rgba(224, 203, 145, .55);
+    outline-offset: 2px;
+}
+.node-material-form label span {
+    color: rgba(255,255,255,.7);
+    font-size: 11px;
+}
+.node-material-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+.node-material-actions p {
+    margin: 0;
+    font-size: 12px;
+}
+.node-material-existing {
+    margin-top: 24px;
+}
+.node-material-existing h4 {
+    margin-bottom: 12px;
+}
+.node-material-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-top: 10px;
+    padding: 16px 18px;
+    border: 1px solid rgba(201, 183, 127, .5);
+    background: rgba(55, 58, 57, .56);
+}
+.node-material-row small {
+    display: block;
+    margin-bottom: 5px;
+    color: #f0d99a;
+    letter-spacing: 1px;
+}
+.node-material-row strong {
+    display: block;
+    color: #fff;
+}
+.node-material-row p,
+.node-material-empty {
+    margin-top: 5px;
+    color: rgba(255,255,255,.82);
+    font-size: 13px;
+    line-height: 1.6;
+}
+.node-material-remove {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    color: #fff;
+    background: rgba(55, 48, 45, .8);
+    border: 1px solid rgba(201, 183, 127, .65);
+    cursor: pointer;
+}
+.node-material-remove:hover {
+    background: rgba(95, 78, 61, .9);
+}
+@media (max-width: 760px) {
+    .author-dashboard-nav {
+        grid-template-areas:
+            "notes plot"
+            "characters characters"
+            "plan diary"
+            "nodeMaterials nodeMaterials";
+    }
+    .node-material-row {
+        align-items: flex-start;
+    }
+}
+@media (max-width: 480px) {
+    .node-material-row {
+        flex-direction: column;
+    }
+}
