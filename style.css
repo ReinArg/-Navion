@@ -2456,14 +2456,14 @@ details.spoiler[open] > .spoiler-content {
 }
 
 
-/* Невидимая активная область крайней верхней правой звезды */
+/* Область нажатия совпадает с размером крайней верхней левой звезды (4 × 4 px). */
 #author-star-trigger {
     position: absolute;
-    top: 176px;
-    right: calc(6% - 11px);
+    top: calc(750px * .12 - 2px);
+    left: calc(8% - 2px);
     z-index: 30;
-    width: 22px;
-    height: 22px;
+    width: 4px;
+    height: 4px;
     padding: 0;
     border: 0;
     border-radius: 50%;
