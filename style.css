@@ -2635,3 +2635,14 @@ details.spoiler[open] > .spoiler-content {
         min-height: 88px;
     }
 }
+
+
+/* Полупрозрачность самого окна авторского архива */
+.author-panel:has(.author-dashboard:not([hidden])) {
+    background:
+        linear-gradient(145deg, rgba(16, 25, 42, .78), rgba(13, 19, 32, .76)),
+        radial-gradient(ellipse at 50% 0%, rgba(226, 164, 112, .10), transparent 68%);
+    border-color: rgba(212, 175, 100, .46);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+}
