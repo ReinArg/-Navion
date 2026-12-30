@@ -3290,3 +3290,47 @@ details.spoiler[open] > .spoiler-content {
 .author-dashboard-back:hover {
     background: rgba(190, 194, 194, .62);
 }
+
+
+/* Тихие декоративные штрихи внутри золотой рамки. */
+.author-dashboard-nav .author-tab::after {
+    content: "";
+    position: absolute;
+    top: 17px;
+    right: 17px;
+    width: 42px;
+    height: 42px;
+    opacity: .28;
+    pointer-events: none;
+    background:
+        linear-gradient(#ead9a8, #ead9a8) right top / 26px 1px no-repeat,
+        linear-gradient(#ead9a8, #ead9a8) right top / 1px 26px no-repeat,
+        linear-gradient(#ead9a8, #ead9a8) left bottom / 17px 1px no-repeat,
+        linear-gradient(#ead9a8, #ead9a8) left bottom / 1px 17px no-repeat;
+    transition: opacity .25s ease;
+}
+.author-dashboard-nav .author-tab:hover::after {
+    opacity: .42;
+    background:
+        linear-gradient(#ead9a8, #ead9a8) right top / 26px 1px no-repeat,
+        linear-gradient(#ead9a8, #ead9a8) right top / 1px 26px no-repeat,
+        linear-gradient(#ead9a8, #ead9a8) left bottom / 17px 1px no-repeat,
+        linear-gradient(#ead9a8, #ead9a8) left bottom / 1px 17px no-repeat;
+}
+.author-dashboard-content::after,
+.author-editor::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    opacity: .22;
+    pointer-events: none;
+    z-index: 3;
+    background:
+        linear-gradient(#ead9a8, #ead9a8) right top / 30px 1px no-repeat,
+        linear-gradient(#ead9a8, #ead9a8) right top / 1px 30px no-repeat,
+        linear-gradient(#ead9a8, #ead9a8) left bottom / 18px 1px no-repeat,
+        linear-gradient(#ead9a8, #ead9a8) left bottom / 1px 18px no-repeat;
+}
