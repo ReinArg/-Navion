@@ -2628,3 +2628,104 @@ details.spoiler[open] > .spoiler-content {
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
 }
+
+
+/* Авторская панель: пять карточек крестом, разделы открываются отдельно. */
+.author-dashboard-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(112px, auto));
+    grid-template-areas:
+        ". notes ."
+        "plan characters plot"
+        ". diary .";
+    gap: 13px;
+    max-width: 760px;
+    margin: 24px auto 18px;
+}
+
+.author-dashboard-nav .author-tab {
+    min-height: 112px;
+    padding: 17px 19px;
+}
+
+.author-dashboard-nav .author-tab[data-author-tab="notes"] { grid-area: notes; }
+.author-dashboard-nav .author-tab[data-author-tab="plan"] { grid-area: plan; }
+.author-dashboard-nav .author-tab[data-author-tab="characters"] { grid-area: characters; }
+.author-dashboard-nav .author-tab[data-author-tab="plot"] { grid-area: plot; }
+.author-dashboard-nav .author-tab[data-author-tab="diary"] { grid-area: diary; }
+
+.author-dashboard-nav .author-tab-center {
+    min-height: 142px;
+    align-self: stretch;
+    justify-content: center;
+    background: linear-gradient(145deg, rgba(91, 73, 48, .43), rgba(22, 38, 56, .34));
+    border-color: rgba(225, 190, 126, .48);
+}
+
+.author-dashboard-nav .author-tab-center .author-card-title {
+    font-size: clamp(17px, 1.9vw, 22px);
+}
+
+.author-dashboard-nav .author-tab-center:hover {
+    background: linear-gradient(145deg, rgba(126, 96, 55, .52), rgba(31, 48, 67, .48));
+}
+
+.author-dashboard-nav[hidden],
+.author-dashboard-content[hidden],
+.author-dashboard-back[hidden] {
+    display: none !important;
+}
+
+.author-dashboard-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 16px;
+    padding: 10px 15px;
+    color: rgba(239, 220, 184, .9);
+    background: rgba(18, 30, 47, .34);
+    border: 1px solid rgba(221, 205, 171, .28);
+    border-radius: 7px;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.author-dashboard-back:hover {
+    border-color: rgba(225, 190, 126, .7);
+    background: rgba(91, 73, 48, .28);
+}
+
+.author-dashboard-content {
+    margin-top: 4px;
+}
+
+@media (max-width: 760px) {
+    .author-dashboard-nav {
+        grid-template-rows: repeat(3, minmax(96px, auto));
+        gap: 9px;
+        max-width: 620px;
+    }
+    .author-dashboard-nav .author-tab,
+    .author-dashboard-nav .author-tab-center {
+        min-height: 96px;
+        padding: 12px;
+    }
+    .author-card-description { font-size: 10px; }
+}
+
+@media (max-width: 480px) {
+    .author-dashboard-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        grid-template-areas:
+            "notes notes"
+            "plan characters"
+            "plot diary";
+    }
+    .author-dashboard-nav .author-tab,
+    .author-dashboard-nav .author-tab-center {
+        min-height: 100px;
+    }
+}
