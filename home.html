@@ -937,7 +937,7 @@ document.getElementById("authorDashboardBack").addEventListener("click", () => {
 
 // Редакторы разделов: автосохранение в локальном хранилище браузера.
 function initializeAuthorEditors() {
-    document.querySelectorAll(".author-editor").forEach((editor) => {
+    document.querySelectorAll(".author-editor:not([data-site-content-editor])").forEach((editor) => {
         const name = editor.dataset.editor;
         const area = editor.querySelector(".author-editor-area");
         const status = editor.querySelector(".author-editor-status");
