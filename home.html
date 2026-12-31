@@ -99,10 +99,7 @@
     <section class="section" id="history">
         <h2>История мира</h2>
         <div class="article">
-            Здесь располагается история мира.
-            Можно описывать отдельные эпохи,
-            важнейшие события и исторические личности.
-
+            <p id="historyContentPlaceholder">Здесь располагается история мира. Можно описывать отдельные эпохи, важнейшие события и исторические личности.</p>
             <div class="published-site-content" id="publishedHistoryContent" hidden></div>
             <div class="era-grid">
                 <a href="era-01.html" class="era-card">
@@ -498,6 +495,7 @@
                 if (!target || !html.trim()) return;
                 target.replaceChildren(safeFragment(html));
                 target.hidden = false;
+                if (key === "history") document.getElementById("historyContentPlaceholder")?.remove();
             });
         })
         .catch(() => {});
