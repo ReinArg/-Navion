@@ -3569,3 +3569,45 @@ details.spoiler[open] > .spoiler-content {
         padding: 13px;
     }
 }
+
+
+/* Редакторы истории и устройства мира */
+.author-dashboard-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.author-content-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-top: 1px solid rgba(255,255,255,.1);
+}
+.author-content-actions .author-editor-status {
+    flex: 1 1 180px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+}
+.author-content-actions button:disabled { opacity: .55; cursor: wait; }
+.published-site-content {
+    margin: 0 0 24px;
+    padding: 18px 22px;
+    border-left: 2px solid rgba(201,155,112,.5);
+    background: rgba(15,22,29,.28);
+    color: inherit;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+.published-site-content:empty { display: none; }
+.published-site-content p { margin: 0 0 12px; }
+.published-site-content p:last-child { margin-bottom: 0; }
+.published-site-content ul,
+.published-site-content ol { padding-left: 24px; }
+.published-site-content blockquote {
+    margin: 14px 0;
+    padding-left: 16px;
+    border-left: 2px solid rgba(201,155,112,.55);
+    color: rgba(255,255,255,.76);
+}
+@media (max-width: 700px) {
+    .author-dashboard-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
