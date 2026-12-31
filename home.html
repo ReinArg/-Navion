@@ -774,6 +774,7 @@ loginForm.addEventListener("submit", async (event) => {
         loginMessage.textContent = "";
         passwordInput.value = "";
         loadNodeMaterials();
+        loadSiteContentEditors();
         // После входа всегда показываем главную сетку карточек.
         const navigation = dashboard.querySelector(".author-dashboard-nav");
         const content = document.getElementById("authorDashboardContent");
@@ -1005,7 +1006,9 @@ function cleanSiteContentHtml(html) {
     return output.innerHTML;
 }
 
+let siteContentEditorsInitialized = false;
 async function loadSiteContentEditors() {
+    if (!siteContentEditorsInitialized) {
     document.querySelectorAll("[data-site-content-editor]").forEach(editor => {
         const key = editor.dataset.siteContentEditor;
         const area = editor.querySelector(".author-editor-area");
@@ -1050,6 +1053,8 @@ async function loadSiteContentEditors() {
             }
         });
     });
+    siteContentEditorsInitialized = true;
+    }
 
     try {
         const response = await fetch(SITE_CONTENT_URL, {credentials:"include"});
@@ -1069,7 +1074,6 @@ async function loadSiteContentEditors() {
 }
 
 initializeAuthorEditors();
-loadSiteContentEditors();
 
 </script>
 <script src="characters.js"></script>
