@@ -463,7 +463,7 @@
 
 <script>
 (() => {
-    const allowed = new Set(["P","BR","STRONG","B","EM","I","U","UL","OL","LI","BLOCKQUOTE","H2","H3"]);
+    const allowed = new Set(["P","BR","STRONG","B","EM","I","U","UL","OL","LI","BLOCKQUOTE","H2","H3","SPAN","FONT"]);
     function safeFragment(html) {
         const parsed = new DOMParser().parseFromString(String(html || ""), "text/html");
         const fragment = document.createDocumentFragment();
@@ -473,7 +473,11 @@
                     target.append(document.createTextNode(node.textContent || ""));
                 } else if (node.nodeType === Node.ELEMENT_NODE) {
                     if (allowed.has(node.tagName)) {
-                        const clean = document.createElement(node.tagName.toLowerCase());
+                        const clean = document.createElement(node.tagName === "FONT" ? "span" : node.tagName.toLowerCase());
+                        if (node.tagName === "FONT" || node.tagName === "SPAN") {
+                            const color = node.getAttribute("color") || node.style.color || "";
+                            if (/^#[0-9a-f]{6}$/i.test(color)) clean.style.color = color;
+                        }
                         copy(node, clean);
                         target.append(clean);
                     } else {
@@ -980,7 +984,7 @@ function initializeAuthorEditors() {
 
 
 const SITE_CONTENT_URL = AUTHOR_PUBLISHER_URL + "/site-content";
-const SITE_CONTENT_ALLOWED_TAGS = new Set(["P","BR","STRONG","B","EM","I","U","UL","OL","LI","BLOCKQUOTE","H2","H3"]);
+const SITE_CONTENT_ALLOWED_TAGS = new Set(["P","BR","STRONG","B","EM","I","U","UL","OL","LI","BLOCKQUOTE","H2","H3","SPAN","FONT"]);
 
 function cleanSiteContentHtml(html) {
     const parsed = new DOMParser().parseFromString(String(html || ""), "text/html");
@@ -991,7 +995,11 @@ function cleanSiteContentHtml(html) {
                 target.append(document.createTextNode(node.textContent || ""));
             } else if (node.nodeType === Node.ELEMENT_NODE) {
                 if (SITE_CONTENT_ALLOWED_TAGS.has(node.tagName)) {
-                    const clean = document.createElement(node.tagName.toLowerCase());
+                    const clean = document.createElement(node.tagName === "FONT" ? "span" : node.tagName.toLowerCase());
+                    if (node.tagName === "FONT" || node.tagName === "SPAN") {
+                        const color = node.getAttribute("color") || node.style.color || "";
+                        if (/^#[0-9a-f]{6}$/i.test(color)) clean.style.color = color;
+                    }
                     copy(node, clean);
                     target.append(clean);
                 } else {
