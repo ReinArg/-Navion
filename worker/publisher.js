@@ -87,6 +87,33 @@ export default {
     if (url.pathname === "/logout" && request.method === "POST") {
       return json({ok:true},200,{...headers,"set-cookie":"navion_session=; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=0"});
     }
+    if (url.pathname === "/site-content" && request.method === "GET") {
+      const path = "data/site-content.json";
+      const response = await fetch("https://api.github.com/repos/" + env.GITHUB_OWNER + "/" + env.GITHUB_REPO + "/contents/" + path + "?ref=" + encodeURIComponent(env.GITHUB_BRANCH || "main"), {
+        headers: { authorization: "Bearer " + env.GITHUB_TOKEN, accept: "application/vnd.github+json", "x-github-api-version":"2022-11-28", "user-agent":"Navion-Character-Publisher" }
+      });
+      if (response.status === 404) return json({history:"",world:""},200,headers);
+      if (!response.ok) return json({error:"Не удалось прочитать материалы истории и устройства мира."},502,headers);
+      const file = await response.json();
+      const decoded = atob(file.content.replace(/\s/g, ""));
+      const bytes = Uint8Array.from(decoded, c => c.charCodeAt(0));
+      const data = JSON.parse(new TextDecoder().decode(bytes));
+      return json({history:typeof data.history === "string" ? data.history : "",world:typeof data.world === "string" ? data.world : ""},200,headers);
+    }
+    if (url.pathname === "/site-content" && request.method === "POST") {
+      if (!await validSession(request,env)) return json({error:"Требуется повторный вход для публикации."},401,headers);
+      const body = await request.json().catch(()=>null);
+      if (!body || typeof body.history !== "string" || typeof body.world !== "string" ||
+          body.history.length > 100000 || body.world.length > 100000) {
+        return json({error:"Текст истории или устройства мира слишком большой либо имеет неверный формат."},400,headers);
+      }
+      try {
+        await githubPut(env,"data/site-content.json",utf8(JSON.stringify({history:body.history,world:body.world},null,2)+"\n"),"Publish world history and structure");
+        return json({ok:true},200,headers);
+      } catch (error) {
+        return json({error:String(error.message || error)},502,headers);
+      }
+    }
     if (url.pathname === "/sections" && request.method === "GET") {
       const response = await fetch("https://api.github.com/repos/" + env.GITHUB_OWNER + "/" + env.GITHUB_REPO + "/contents/data/node-sections.json?ref=" + encodeURIComponent(env.GITHUB_BRANCH || "main"), {
         headers: { authorization: "Bearer " + env.GITHUB_TOKEN, accept: "application/vnd.github+json", "x-github-api-version":"2022-11-28", "user-agent":"Navion-Character-Publisher" }

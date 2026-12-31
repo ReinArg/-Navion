@@ -99,10 +99,8 @@
     <section class="section" id="history">
         <h2>История мира</h2>
         <div class="article">
-            Здесь располагается история мира.
-            Можно описывать отдельные эпохи,
-            важнейшие события и исторические личности.
-
+            <p id="historyContentPlaceholder">Здесь располагается история мира. Можно описывать отдельные эпохи, важнейшие события и исторические личности.</p>
+            <div class="published-site-content" id="publishedHistoryContent" hidden></div>
             <div class="era-grid">
                 <a href="era-01.html" class="era-card">
                     <h3>Первая эпоха</h3>
@@ -138,6 +136,8 @@
 
     <section class="section" id="world">
         <h2>Устройство мира</h2>
+
+        <div class="published-site-content" id="publishedWorldContent" hidden></div>
 
         <div class="cards">
             <a href="magic.html" class="card">
@@ -232,6 +232,16 @@
                     <span class="author-card-title">Структура сюжета</span>
                     <span class="author-card-description">Связи событий и устройство повествования.</span>
                 </button>
+                <button type="button" class="author-tab" data-author-tab="historyContent" aria-selected="false">
+                    <span class="author-card-kicker">ЛЕТОПИСЬ</span>
+                    <span class="author-card-title">История мира</span>
+                    <span class="author-card-description">Редактор общего исторического описания мира.</span>
+                </button>
+                <button type="button" class="author-tab" data-author-tab="worldContent" aria-selected="false">
+                    <span class="author-card-kicker">УСТРОЙСТВО</span>
+                    <span class="author-card-title">Устройство мира</span>
+                    <span class="author-card-description">Редактор описания устройства и законов мира.</span>
+                </button>
                 <button type="button" class="author-tab" data-author-tab="nodeMaterials" aria-selected="false">
                     <span class="author-card-kicker">НАВИГАЦИЯ</span>
                     <span class="author-card-title">Материалы узла</span>
@@ -304,6 +314,44 @@
                         </div>
                         <div class="author-editor-area" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Опишите сюжет..." spellcheck="true"></div>
                         <div class="author-editor-status" aria-live="polite">Автосохранение включено</div>
+                    </div>
+                </section>
+                <section class="author-tab-panel" data-author-panel="historyContent" hidden>
+                    <h3>История мира</h3>
+                    <p class="character-editor-note">Текст будет отображаться на главной странице архива. Изменения сохраняются только после публикации.</p>
+                    <div class="author-editor" data-site-content-editor="history">
+                        <div class="author-editor-toolbar" role="toolbar" aria-label="Оформление текста">
+                            <button type="button" data-command="bold" title="Жирный"><strong>B</strong></button>
+                            <button type="button" data-command="italic" title="Курсив"><em>I</em></button>
+                            <button type="button" data-command="underline" title="Подчёркнутый"><u>U</u></button>
+                            <button type="button" data-command="insertUnorderedList" title="Маркированный список">• Список</button>
+                            <button type="button" data-command="insertOrderedList" title="Нумерованный список">1. Список</button>
+                            <label class="author-color-control" title="Цвет текста">Цвет <input type="color" data-color value="#f0eadc"></label>
+                        </div>
+                        <div class="author-editor-area" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Опишите историю мира, эпохи и важнейшие события..." spellcheck="true"></div>
+                        <div class="author-content-actions">
+                            <button type="button" class="character-editor-action" data-publish-site-content="history">Опубликовать</button>
+                            <p class="author-editor-status" data-site-content-status="history" role="status">Загрузка содержимого…</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="author-tab-panel" data-author-panel="worldContent" hidden>
+                    <h3>Устройство мира</h3>
+                    <p class="character-editor-note">Текст будет отображаться на главной странице архива. Изменения сохраняются только после публикации.</p>
+                    <div class="author-editor" data-site-content-editor="world">
+                        <div class="author-editor-toolbar" role="toolbar" aria-label="Оформление текста">
+                            <button type="button" data-command="bold" title="Жирный"><strong>B</strong></button>
+                            <button type="button" data-command="italic" title="Курсив"><em>I</em></button>
+                            <button type="button" data-command="underline" title="Подчёркнутый"><u>U</u></button>
+                            <button type="button" data-command="insertUnorderedList" title="Маркированный список">• Список</button>
+                            <button type="button" data-command="insertOrderedList" title="Нумерованный список">1. Список</button>
+                            <label class="author-color-control" title="Цвет текста">Цвет <input type="color" data-color value="#f0eadc"></label>
+                        </div>
+                        <div class="author-editor-area" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Опишите устройство мира, его законы и фундаментальные принципы..." spellcheck="true"></div>
+                        <div class="author-content-actions">
+                            <button type="button" class="character-editor-action" data-publish-site-content="world">Опубликовать</button>
+                            <p class="author-editor-status" data-site-content-status="world" role="status">Загрузка содержимого…</p>
+                        </div>
                     </div>
                 </section>
                 <section class="author-tab-panel" data-author-panel="characters" hidden>
@@ -413,6 +461,50 @@
     </section>
 </div>
 
+<script>
+(() => {
+    const allowed = new Set(["P","BR","STRONG","B","EM","I","U","UL","OL","LI","BLOCKQUOTE","H2","H3","SPAN","FONT"]);
+    function safeFragment(html) {
+        const parsed = new DOMParser().parseFromString(String(html || ""), "text/html");
+        const fragment = document.createDocumentFragment();
+        function copy(source, target) {
+            for (const node of source.childNodes) {
+                if (node.nodeType === Node.TEXT_NODE) {
+                    target.append(document.createTextNode(node.textContent || ""));
+                } else if (node.nodeType === Node.ELEMENT_NODE) {
+                    if (allowed.has(node.tagName)) {
+                        const clean = document.createElement(node.tagName === "FONT" ? "span" : node.tagName.toLowerCase());
+                        if (node.tagName === "FONT" || node.tagName === "SPAN") {
+                            const color = node.getAttribute("color") || node.style.color || "";
+                            if (/^#[0-9a-f]{6}$/i.test(color)) clean.style.color = color;
+                        }
+                        copy(node, clean);
+                        target.append(clean);
+                    } else {
+                        copy(node, target);
+                    }
+                }
+            }
+        }
+        copy(parsed.body, fragment);
+        return fragment;
+    }
+    fetch("https://navion-character-publisher.danilargyll.workers.dev/site-content")
+        .then(response => response.ok ? response.json() : null)
+        .then(data => {
+            if (!data) return;
+            [["history","publishedHistoryContent"],["world","publishedWorldContent"]].forEach(([key,id]) => {
+                const html = typeof data[key] === "string" ? data[key] : "";
+                const target = document.getElementById(id);
+                if (!target || !html.trim()) return;
+                target.replaceChildren(safeFragment(html));
+                target.hidden = false;
+                if (key === "history") document.getElementById("historyContentPlaceholder")?.remove();
+            });
+        })
+        .catch(() => {});
+})();
+</script>
    <script>
 const authorSpark = document.querySelector(".author-spark");
 function notifyNavionView(view) {
@@ -684,6 +776,7 @@ loginForm.addEventListener("submit", async (event) => {
         loginMessage.textContent = "";
         passwordInput.value = "";
         loadNodeMaterials();
+        loadSiteContentEditors();
         // После входа всегда показываем главную сетку карточек.
         const navigation = dashboard.querySelector(".author-dashboard-nav");
         const content = document.getElementById("authorDashboardContent");
@@ -848,7 +941,7 @@ document.getElementById("authorDashboardBack").addEventListener("click", () => {
 
 // Редакторы разделов: автосохранение в локальном хранилище браузера.
 function initializeAuthorEditors() {
-    document.querySelectorAll(".author-editor").forEach((editor) => {
+    document.querySelectorAll(".author-editor:not([data-site-content-editor])").forEach((editor) => {
         const name = editor.dataset.editor;
         const area = editor.querySelector(".author-editor-area");
         const status = editor.querySelector(".author-editor-status");
@@ -887,6 +980,103 @@ function initializeAuthorEditors() {
 
         area.addEventListener("input", saveEditor);
     });
+}
+
+
+const SITE_CONTENT_URL = AUTHOR_PUBLISHER_URL + "/site-content";
+const SITE_CONTENT_ALLOWED_TAGS = new Set(["P","BR","STRONG","B","EM","I","U","UL","OL","LI","BLOCKQUOTE","H2","H3","SPAN","FONT"]);
+
+function cleanSiteContentHtml(html) {
+    const parsed = new DOMParser().parseFromString(String(html || ""), "text/html");
+    const output = document.createElement("div");
+    function copy(source, target) {
+        for (const node of source.childNodes) {
+            if (node.nodeType === Node.TEXT_NODE) {
+                target.append(document.createTextNode(node.textContent || ""));
+            } else if (node.nodeType === Node.ELEMENT_NODE) {
+                if (SITE_CONTENT_ALLOWED_TAGS.has(node.tagName)) {
+                    const clean = document.createElement(node.tagName === "FONT" ? "span" : node.tagName.toLowerCase());
+                    if (node.tagName === "FONT" || node.tagName === "SPAN") {
+                        const color = node.getAttribute("color") || node.style.color || "";
+                        if (/^#[0-9a-f]{6}$/i.test(color)) clean.style.color = color;
+                    }
+                    copy(node, clean);
+                    target.append(clean);
+                } else {
+                    copy(node, target);
+                }
+            }
+        }
+    }
+    copy(parsed.body, output);
+    return output.innerHTML;
+}
+
+let siteContentEditorsInitialized = false;
+async function loadSiteContentEditors() {
+    if (!siteContentEditorsInitialized) {
+    document.querySelectorAll("[data-site-content-editor]").forEach(editor => {
+        const key = editor.dataset.siteContentEditor;
+        const area = editor.querySelector(".author-editor-area");
+        const status = document.querySelector('[data-site-content-status="' + key + '"]');
+        editor.querySelectorAll("[data-command]").forEach(button => {
+            button.addEventListener("mousedown", event => event.preventDefault());
+            button.addEventListener("click", () => {
+                area.focus();
+                document.execCommand(button.dataset.command, false, null);
+            });
+        });
+        const color = editor.querySelector("[data-color]");
+        color.addEventListener("input", () => {
+            area.focus();
+            document.execCommand("foreColor", false, color.value);
+        });
+        area.addEventListener("input", () => {
+            status.textContent = "Есть несохранённые изменения.";
+        });
+        editor.querySelector("[data-publish-site-content]").addEventListener("click", async event => {
+            const button = event.currentTarget;
+            button.disabled = true;
+            status.textContent = "Публикация…";
+            try {
+                const current = await fetch(SITE_CONTENT_URL, {credentials:"include"});
+                if (!current.ok) throw new Error("Не удалось получить текущий текст. Войдите в панель заново.");
+                const content = await current.json();
+                content[key] = cleanSiteContentHtml(area.innerHTML);
+                const response = await fetch(SITE_CONTENT_URL, {
+                    method:"POST",
+                    credentials:"include",
+                    headers:{"content-type":"application/json"},
+                    body:JSON.stringify(content)
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(result.error || "Не удалось опубликовать текст.");
+                status.textContent = "Опубликовано. Обновите главную страницу, чтобы увидеть результат.";
+            } catch (error) {
+                status.textContent = error.message || "Ошибка публикации.";
+            } finally {
+                button.disabled = false;
+            }
+        });
+    });
+    siteContentEditorsInitialized = true;
+    }
+
+    try {
+        const response = await fetch(SITE_CONTENT_URL, {credentials:"include"});
+        if (!response.ok) throw new Error("Сохранённые материалы пока недоступны.");
+        const data = await response.json();
+        document.querySelectorAll("[data-site-content-editor]").forEach(editor => {
+            const key = editor.dataset.siteContentEditor;
+            const area = editor.querySelector(".author-editor-area");
+            area.innerHTML = cleanSiteContentHtml(data[key] || "");
+            editor.querySelector("[data-site-content-status]").textContent = "Содержимое загружено.";
+        });
+    } catch (error) {
+        document.querySelectorAll("[data-site-content-status]").forEach(status => {
+            status.textContent = error.message || "Не удалось загрузить содержимое.";
+        });
+    }
 }
 
 initializeAuthorEditors();
