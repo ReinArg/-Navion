@@ -101,7 +101,7 @@
         <div class="article">
             <p id="historyContentPlaceholder">Здесь располагается история мира. Можно описывать отдельные эпохи, важнейшие события и исторические личности.</p>
             <div class="published-site-content" id="publishedHistoryContent" hidden></div>
-            <div class="era-grid">
+            <div class="era-grid" id="publicEraCards">
                 <a href="era-01.html" class="era-card">
                     <h3>Первая эпоха</h3>
                     <p>Мир, с которого всё началось.</p>
@@ -139,7 +139,7 @@
 
         <div class="published-site-content" id="publishedWorldContent" hidden></div>
 
-        <div class="cards">
+        <div class="cards" id="publicWorldCards">
             <a href="magic.html" class="card">
                 <h3>Магия</h3>
                 <p>Система магии и её фундаментальные законы.</p>
@@ -317,43 +317,43 @@
                     </div>
                 </section>
                 <section class="author-tab-panel" data-author-panel="historyContent" hidden>
-                    <h3>История мира</h3>
-                    <p class="character-editor-note">Текст будет отображаться на главной странице архива. Изменения сохраняются только после публикации.</p>
-                    <div class="author-editor" data-site-content-editor="history">
-                        <div class="author-editor-toolbar" role="toolbar" aria-label="Оформление текста">
-                            <button type="button" data-command="bold" title="Жирный"><strong>B</strong></button>
-                            <button type="button" data-command="italic" title="Курсив"><em>I</em></button>
-                            <button type="button" data-command="underline" title="Подчёркнутый"><u>U</u></button>
-                            <button type="button" data-command="insertUnorderedList" title="Маркированный список">• Список</button>
-                            <button type="button" data-command="insertOrderedList" title="Нумерованный список">1. Список</button>
-                            <label class="author-color-control" title="Цвет текста">Цвет <input type="color" data-color value="#f0eadc"></label>
-                        </div>
-                        <div class="author-editor-area" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Опишите историю мира, эпохи и важнейшие события..." spellcheck="true"></div>
-                        <div class="author-content-actions">
-                            <button type="button" class="character-editor-action" data-publish-site-content="history">Опубликовать</button>
-                            <p class="author-editor-status" data-site-content-status="history" role="status">Загрузка содержимого…</p>
-                        </div>
-                    </div>
-                </section>
+    <h3>Карточки эпох</h3>
+    <p class="character-editor-note">Выберите эпоху, измените её название, описание или ссылку. Существующие страницы эпох сохраняются.</p>
+    <div class="world-card-editor" data-world-card-editor="eras">
+        <div class="world-card-list" data-card-list></div>
+        <form class="world-card-form">
+            <label>Название<input name="title" maxlength="100" required></label>
+            <label>Описание<textarea name="description" rows="4" maxlength="2500"></textarea></label>
+            <label>Страница<input name="page" maxlength="120" placeholder="era-01.html"></label>
+            <div class="character-editor-actions">
+                <button type="button" class="character-editor-action" data-card-new>Новая эпоха</button>
+                <button type="submit" class="character-editor-action">Сохранить карточку</button>
+                <button type="button" class="character-editor-action" data-card-delete>Удалить карточку</button>
+                <button type="button" class="character-editor-action" data-card-publish>Опубликовать изменения</button>
+            </div>
+            <p class="author-editor-status" data-card-status role="status">Загрузка карточек…</p>
+        </form>
+    </div>
+</section>
                 <section class="author-tab-panel" data-author-panel="worldContent" hidden>
-                    <h3>Устройство мира</h3>
-                    <p class="character-editor-note">Текст будет отображаться на главной странице архива. Изменения сохраняются только после публикации.</p>
-                    <div class="author-editor" data-site-content-editor="world">
-                        <div class="author-editor-toolbar" role="toolbar" aria-label="Оформление текста">
-                            <button type="button" data-command="bold" title="Жирный"><strong>B</strong></button>
-                            <button type="button" data-command="italic" title="Курсив"><em>I</em></button>
-                            <button type="button" data-command="underline" title="Подчёркнутый"><u>U</u></button>
-                            <button type="button" data-command="insertUnorderedList" title="Маркированный список">• Список</button>
-                            <button type="button" data-command="insertOrderedList" title="Нумерованный список">1. Список</button>
-                            <label class="author-color-control" title="Цвет текста">Цвет <input type="color" data-color value="#f0eadc"></label>
-                        </div>
-                        <div class="author-editor-area" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Опишите устройство мира, его законы и фундаментальные принципы..." spellcheck="true"></div>
-                        <div class="author-content-actions">
-                            <button type="button" class="character-editor-action" data-publish-site-content="world">Опубликовать</button>
-                            <p class="author-editor-status" data-site-content-status="world" role="status">Загрузка содержимого…</p>
-                        </div>
-                    </div>
-                </section>
+    <h3>Карточки устройства мира</h3>
+    <p class="character-editor-note">Управляйте существующими разделами мира: меняйте названия и описания, добавляйте и удаляйте карточки.</p>
+    <div class="world-card-editor" data-world-card-editor="worlds">
+        <div class="world-card-list" data-card-list></div>
+        <form class="world-card-form">
+            <label>Название<input name="title" maxlength="100" required></label>
+            <label>Описание<textarea name="description" rows="4" maxlength="2500"></textarea></label>
+            <label>Страница<input name="page" maxlength="120" placeholder="magic.html"></label>
+            <div class="character-editor-actions">
+                <button type="button" class="character-editor-action" data-card-new>Новая карточка</button>
+                <button type="submit" class="character-editor-action">Сохранить карточку</button>
+                <button type="button" class="character-editor-action" data-card-delete>Удалить карточку</button>
+                <button type="button" class="character-editor-action" data-card-publish>Опубликовать изменения</button>
+            </div>
+            <p class="author-editor-status" data-card-status role="status">Загрузка карточек…</p>
+        </form>
+    </div>
+</section>
                 <section class="author-tab-panel" data-author-panel="characters" hidden>
                     <h3>Карты персонажей</h3>
                     <p class="character-editor-note">Выберите существующую карту или создайте новую. Поля расположены так же, как в готовом досье персонажа.</p>
@@ -1083,5 +1083,6 @@ initializeAuthorEditors();
 
 </script>
 <script src="characters.js"></script>
+<script src="world-cards.js"></script>
 </body>
 </html>
