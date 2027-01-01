@@ -17,6 +17,11 @@ async function loadCharacters() {
         characters = [];
         console.error("Не удалось загрузить карты персонажей:", error);
     }
+    characters.forEach((person, index) => {
+        if (!Number.isInteger(Number(person.position)) || Number(person.position) < 1) {
+            person.position = index + 1;
+        }
+    });
     try {
         const local = localStorage.getItem(STORAGE_KEY);
         if (local) characters = JSON.parse(local);
@@ -29,7 +34,12 @@ async function loadCharacters() {
 function renderPublicCards() {
     const container = $("#publicCharacterCards");
     if (!container) return;
-    container.innerHTML = characters.map(person => {
+    const orderedCharacters = [...characters].sort((a, b) => {
+        const aPosition = Number(a.position) || Number.MAX_SAFE_INTEGER;
+        const bPosition = Number(b.position) || Number.MAX_SAFE_INTEGER;
+        return aPosition - bPosition;
+    });
+    container.innerHTML = orderedCharacters.map(person => {
         const href = person.page || ("character.html?id=" + encodeURIComponent(person.id));
         return '<a href="' + escapeHtml(href) + '" class="card"><h3>' +
             escapeHtml(person.displayName || person.name) + '</h3><p>' + escapeHtml(person.description) +
@@ -104,7 +114,7 @@ function initializeCharacterEditor() {
     form.appendChild(publishBox);
     const publisherStatus=$(".publisher-status",publishBox);
     const publisherSubmit=$(".publisher-submit",publishBox);
-    const fields=["name","displayName","description","page","portrait","musicTitle","music","info","abilities","spoiler"];
+    const fields=["name","displayName","description","position","page","portrait","musicTitle","music","info","abilities","spoiler"];
     let activeId=null;
     let portraitPreviewUrl=null;
     function updatePortraitPreview(source) {
@@ -146,7 +156,7 @@ function initializeCharacterEditor() {
     select.addEventListener("change",()=>populate(characters.find(p=>p.id===select.value)));
     $("#characterNew").addEventListener("click",()=>{
         const newId="new-character-"+Date.now();
-        const person={id:newId,name:"Новый персонаж",displayName:"Новый персонаж",description:"",page:"character.html?id="+encodeURIComponent(newId),portrait:"",musicTitle:"",music:"",info:"",abilities:"",spoiler:""};
+        const person={id:newId,name:"Новый персонаж",displayName:"Новый персонаж",description:"",position:characters.length+1,page:"character.html?id="+encodeURIComponent(newId),portrait:"",musicTitle:"",music:"",info:"",abilities:"",spoiler:""};
         characters.push(person); refreshList(); populate(person); status.textContent="Новая карта создана. Заполните поля и сохраните.";
     });
     form.addEventListener("submit",event=>{
@@ -154,6 +164,14 @@ function initializeCharacterEditor() {
         const person=characters.find(p=>p.id===activeId);
         if(!person)return;
         fields.forEach(key=>person[key]=form.elements[key].value.trim());
+        const positionInput = form.elements.position;
+        const position = Number(positionInput.value);
+        if (!Number.isInteger(position) || position < 1) {
+            status.textContent = "Укажите целый номер позиции от 1 и выше.";
+            positionInput.focus();
+            return;
+        }
+        person.position = position;
         if(!person.id || person.id.startsWith("new-character-")){
             const transliteration={"а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"e","ж":"zh","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"h","ц":"ts","ч":"ch","ш":"sh","щ":"shch","ъ":"","ы":"y","ь":"","э":"e","ю":"yu","я":"ya"};
             const slug=(person.name.toLowerCase().split("").map(ch=>transliteration[ch]??ch).join("").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60)||"character");
