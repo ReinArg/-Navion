@@ -46,5 +46,5 @@
     Авторская вселенная · Все права принадлежат автору
 </footer>
 
-</body>
+<script>(()=>{fetch("https://navion-character-publisher.danilargyll.workers.dev/chapters").then(r=>r.ok?r.json():Promise.reject()).then(d=>{const list=document.querySelector(".chapter-list");(d.items||[]).slice().sort((a,b)=>a.order-b.order).forEach(x=>{const a=document.createElement("a");a.className="chapter-card";a.href="chapters/read.html?id="+encodeURIComponent(x.id);const h=document.createElement("h3");h.textContent="Глава "+x.order+" — "+x.title;const p=document.createElement("p");p.textContent=x.description||"";a.append(h,p);list.append(a);});}).catch(()=>{});})();</script></body>
 </html>
