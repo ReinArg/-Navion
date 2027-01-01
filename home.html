@@ -209,6 +209,7 @@
             <div class="author-dashboard-heading">
                 <p class="author-subtitle">ВНУТРЕННИЙ ДОСТУП</p>
                 <h2>Конфигуратор автора</h2>
+                <button type="button" class="author-dashboard-home" id="authorDashboardHome">← Вернуться в архив</button>
             </div>
 
             <nav class="author-dashboard-nav" aria-label="Разделы разработчика">
@@ -740,6 +741,7 @@ function closeAuthorWorld() {
 }
 
 closeButton.addEventListener("click", closeAuthorWorld);
+document.getElementById("authorDashboardHome").addEventListener("click", closeAuthorWorld);
 
 // Закрытие клавишей Escape
 document.addEventListener("keydown", (event) => {
