@@ -94,7 +94,7 @@ export default {
       });
       if (!response.ok) return json({error:"Не удалось загрузить карточки истории и мира."},502,headers);
       const file = await response.json();
-      const decoded = atob(file.content.replace(/\\s/g, ""));
+      const decoded = atob(file.content.replace(/\s/g, ""));
       const bytes = Uint8Array.from(decoded, c => c.charCodeAt(0));
       return new Response(new TextDecoder().decode(bytes), {status:200,headers:{...headers,"content-type":"application/json; charset=utf-8"}});
     }
@@ -118,7 +118,7 @@ export default {
         }
       }
       try {
-        await githubPut(env,"data/world-cards.json",utf8(JSON.stringify(body,null,2)+"\\n"),"Publish history and world cards");
+        await githubPut(env,"data/world-cards.json",utf8(JSON.stringify(body,null,2)+"\n"),"Publish history and world cards");
         return json({ok:true,eras:body.eras.length,worlds:body.worlds.length},200,headers);
       } catch (error) {
         return json({error:String(error.message || error)},502,headers);
