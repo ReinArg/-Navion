@@ -1,0 +1,156 @@
+{
+  "eras": [
+    {
+      "id": "era-01",
+      "title": "Первая эпоха",
+      "description": "Мир, с которого всё началось.",
+      "page": "era-01.html",
+      "sections": {
+        "timeframe": "",
+        "history": "",
+        "keyPoints": "",
+        "figures": ""
+      }
+    },
+    {
+      "id": "era-02",
+      "title": "Вторая эпоха",
+      "description": "Всеобщее падение.",
+      "page": "era-02.html",
+      "sections": {
+        "timeframe": "",
+        "history": "",
+        "keyPoints": "",
+        "figures": ""
+      }
+    },
+    {
+      "id": "era-03",
+      "title": "Третья эпоха",
+      "description": "Бескрайний Хаос.",
+      "page": "era-03.html",
+      "sections": {
+        "timeframe": "",
+        "history": "",
+        "keyPoints": "",
+        "figures": ""
+      }
+    },
+    {
+      "id": "era-04",
+      "title": "Четвертая эпоха",
+      "description": "Обсидиановый король.",
+      "page": "era-04.html",
+      "sections": {
+        "timeframe": "",
+        "history": "",
+        "keyPoints": "",
+        "figures": ""
+      }
+    },
+    {
+      "id": "era-05",
+      "title": "Пятая эпоха",
+      "description": "Пепел.",
+      "page": "era-05.html",
+      "sections": {
+        "timeframe": "",
+        "history": "",
+        "keyPoints": "",
+        "figures": ""
+      }
+    },
+    {
+      "id": "era-06",
+      "title": "Шестая эпоха",
+      "description": "Восстановление.",
+      "page": "era-06.html",
+      "sections": {
+        "timeframe": "",
+        "history": "",
+        "keyPoints": "",
+        "figures": ""
+      }
+    },
+    {
+      "id": "era-07",
+      "title": "Седьмая эпоха",
+      "description": "Шаткий мир.",
+      "page": "era-07.html",
+      "sections": {
+        "timeframe": "",
+        "history": "",
+        "keyPoints": "",
+        "figures": ""
+      }
+    }
+  ],
+  "worlds": [
+    {
+      "id": "magic",
+      "title": "Магия",
+      "description": "Система магии и её фундаментальные законы.",
+      "page": "magic.html",
+      "sections": {
+        "overview": "",
+        "functions": "",
+        "usage": ""
+      }
+    },
+    {
+      "id": "curses",
+      "title": "Проклятия",
+      "description": "Природа проклятий.",
+      "page": "curses.html",
+      "sections": {
+        "overview": "",
+        "functions": "",
+        "usage": ""
+      }
+    },
+    {
+      "id": "souls",
+      "title": "Царство душ",
+      "description": "Устройство духовного мира.",
+      "page": "souls.html",
+      "sections": {
+        "overview": "",
+        "functions": "",
+        "usage": ""
+      }
+    },
+    {
+      "id": "chaos",
+      "title": "Хаос",
+      "description": "Что такое Хаос и его безграничность.",
+      "page": "chaos.html",
+      "sections": {
+        "overview": "",
+        "functions": "",
+        "usage": ""
+      }
+    },
+    {
+      "id": "darkness",
+      "title": "Тьма",
+      "description": "Древняя скверна, пришедшая извне.",
+      "page": "darkness.html",
+      "sections": {
+        "overview": "",
+        "functions": "",
+        "usage": ""
+      }
+    },
+    {
+      "id": "divinity",
+      "title": "Божественность",
+      "description": "Состояние сильнейших.",
+      "page": "divinity.html",
+      "sections": {
+        "overview": "",
+        "functions": "",
+        "usage": ""
+      }
+    }
+  ]
+}
