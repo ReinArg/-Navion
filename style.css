@@ -3611,3 +3611,41 @@ details.spoiler[open] > .spoiler-content {
 @media (max-width: 700px) {
     .author-dashboard-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+
+/* Единый размер всех карточек разделов конфигуратора. */
+.author-dashboard-nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: none;
+    grid-auto-rows: 166px;
+    align-items: stretch;
+}
+.author-dashboard-nav .author-tab,
+.author-dashboard-nav .author-tab-center,
+.author-dashboard-nav .author-tab[data-author-tab="nodeMaterials"] {
+    grid-area: auto;
+    box-sizing: border-box;
+    width: 100%;
+    height: 166px;
+    min-height: 166px;
+    max-height: 166px;
+    align-self: stretch;
+}
+.author-dashboard-nav .author-tab {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+@media (max-width: 760px) {
+    .author-dashboard-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 146px;
+    }
+    .author-dashboard-nav .author-tab,
+    .author-dashboard-nav .author-tab-center,
+    .author-dashboard-nav .author-tab[data-author-tab="nodeMaterials"] {
+        height: 146px;
+        min-height: 146px;
+        max-height: 146px;
+    }
+}
