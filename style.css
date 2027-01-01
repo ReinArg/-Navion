@@ -1820,6 +1820,33 @@ details.spoiler[open] > .spoiler-content {
     margin-bottom: 24px;
 }
 
+.author-dashboard-home {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 15px;
+    padding: 9px 14px;
+    color: #ead9b5;
+    background: rgba(9, 20, 28, .38);
+    border: 1px solid rgba(215,189,136,.42);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.author-dashboard-home:hover {
+    color: #fff0cf;
+    border-color: rgba(215,189,136,.85);
+    background: rgba(125, 100, 58, .25);
+    box-shadow: 0 0 16px rgba(215,189,136,.12);
+}
+
+.author-dashboard-home:focus-visible {
+    outline: 2px solid #e6ca91;
+    outline-offset: 3px;
+}
+
 .author-dashboard-heading h2 {
     margin-bottom: 0;
 }
