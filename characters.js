@@ -17,15 +17,15 @@ async function loadCharacters() {
         characters = [];
         console.error("Не удалось загрузить карты персонажей:", error);
     }
+    try {
+        const local = localStorage.getItem(STORAGE_KEY);
+        if (local) characters = JSON.parse(local);
+    } catch (error) { console.warn("Локальные данные персонажей недоступны.", error); }
     characters.forEach((person, index) => {
         if (!Number.isInteger(Number(person.position)) || Number(person.position) < 1) {
             person.position = index + 1;
         }
     });
-    try {
-        const local = localStorage.getItem(STORAGE_KEY);
-        if (local) characters = JSON.parse(local);
-    } catch (error) { console.warn("Локальные данные персонажей недоступны.", error); }
     renderPublicCards();
     renderCharacterPage();
     initializeCharacterEditor();
