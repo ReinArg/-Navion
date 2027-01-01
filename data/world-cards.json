@@ -1,0 +1,84 @@
+{
+  "eras": [
+    {
+      "id": "era-01",
+      "title": "Первая эпоха",
+      "description": "Мир, с которого всё началось.",
+      "page": "era-01.html"
+    },
+    {
+      "id": "era-02",
+      "title": "Вторая эпоха",
+      "description": "Всеобщее падение.",
+      "page": "era-02.html"
+    },
+    {
+      "id": "era-03",
+      "title": "Третья эпоха",
+      "description": "Бескрайний Хаос.",
+      "page": "era-03.html"
+    },
+    {
+      "id": "era-04",
+      "title": "Четвертая эпоха",
+      "description": "Обсидиановый король.",
+      "page": "era-04.html"
+    },
+    {
+      "id": "era-05",
+      "title": "Пятая эпоха",
+      "description": "Пепел.",
+      "page": "era-05.html"
+    },
+    {
+      "id": "era-06",
+      "title": "Шестая эпоха",
+      "description": "Восстановление.",
+      "page": "era-06.html"
+    },
+    {
+      "id": "era-07",
+      "title": "Седьмая эпоха",
+      "description": "Шаткий мир.",
+      "page": "era-07.html"
+    }
+  ],
+  "worlds": [
+    {
+      "id": "magic",
+      "title": "Магия",
+      "description": "Система магии и её фундаментальные законы.",
+      "page": "magic.html"
+    },
+    {
+      "id": "curses",
+      "title": "Проклятия",
+      "description": "Природа проклятий.",
+      "page": "curses.html"
+    },
+    {
+      "id": "souls",
+      "title": "Царство душ",
+      "description": "Устройство духовного мира.",
+      "page": "souls.html"
+    },
+    {
+      "id": "chaos",
+      "title": "Хаос",
+      "description": "Что такое Хаос и его безграничность.",
+      "page": "chaos.html"
+    },
+    {
+      "id": "darkness",
+      "title": "Тьма",
+      "description": "Древняя скверна, пришедшая извне.",
+      "page": "darkness.html"
+    },
+    {
+      "id": "divinity",
+      "title": "Божественность",
+      "description": "Состояние сильнейших.",
+      "page": "divinity.html"
+    }
+  ]
+}
