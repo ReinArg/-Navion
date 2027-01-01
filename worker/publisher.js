@@ -111,7 +111,11 @@ export default {
           if (!item || !/^[a-z0-9-]{1,80}$/.test(item.id || "") || ids.has(item.id) ||
               typeof item.title !== "string" || !item.title.trim() || item.title.length > 100 ||
               typeof item.description !== "string" || item.description.length > 2500 ||
-              typeof item.page !== "string" || !allowedPages.has(item.page)) {
+              typeof item.page !== "string" || !allowedPages.has(item.page) ||
+              !item.sections || typeof item.sections !== "object" || Array.isArray(item.sections) ||
+              Object.entries(item.sections).some(([field,value]) =>
+                !(list === body.eras ? ["timeframe","history","keyPoints","figures"] : ["overview","functions","usage"]).includes(field) ||
+                typeof value !== "string" || value.length > 20000)) {
             return json({error:"Проверьте идентификаторы, названия, описания и ссылки карточек."},400,headers);
           }
           ids.add(item.id);
