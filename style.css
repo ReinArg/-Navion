@@ -3622,3 +3622,87 @@ details.spoiler[open] > .spoiler-content {
 .world-card-form input,.world-card-form textarea { width:100%; min-width:0; padding:10px 11px; color:#f0eadc; background:rgba(5,14,21,.68); border:1px solid rgba(255,255,255,.2); border-radius:5px; font:inherit; font-size:13px; }
 .world-card-form textarea { resize:vertical; line-height:1.55; }
 @media(max-width:700px){.world-card-editor{grid-template-columns:1fr}.world-card-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:220px}}
+
+
+/* Конфигуратор: одинаковые размеры всех навигационных карточек. */
+.author-dashboard-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 160px);
+    grid-template-areas:
+        "notes plot historyContent"
+        "plan characters worldContent"
+        "diary nodeMaterials .";
+    align-items: stretch;
+    gap: 14px;
+    max-width: 100%;
+}
+
+.author-dashboard-nav .author-tab {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 20px 21px;
+    align-self: stretch;
+    justify-self: stretch;
+}
+
+.author-dashboard-nav .author-tab[data-author-tab="notes"] { grid-area: notes; }
+.author-dashboard-nav .author-tab[data-author-tab="plot"] { grid-area: plot; }
+.author-dashboard-nav .author-tab[data-author-tab="historyContent"] { grid-area: historyContent; }
+.author-dashboard-nav .author-tab[data-author-tab="plan"] { grid-area: plan; }
+.author-dashboard-nav .author-tab[data-author-tab="characters"] { grid-area: characters; }
+.author-dashboard-nav .author-tab[data-author-tab="worldContent"] { grid-area: worldContent; }
+.author-dashboard-nav .author-tab[data-author-tab="diary"] { grid-area: diary; }
+.author-dashboard-nav .author-tab[data-author-tab="nodeMaterials"] { grid-area: nodeMaterials; }
+
+.author-dashboard-nav .author-tab-center {
+    min-height: 0;
+    height: 100%;
+    align-self: stretch;
+}
+
+.author-card-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+}
+
+@media (max-width: 760px) {
+    .author-dashboard-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(4, 156px);
+        grid-template-areas:
+            "notes plot"
+            "historyContent plan"
+            "characters worldContent"
+            "diary nodeMaterials";
+        gap: 10px;
+    }
+
+    .author-dashboard-nav .author-tab,
+    .author-dashboard-nav .author-tab-center {
+        min-height: 0;
+        height: 100%;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .author-dashboard-nav {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(8, 142px);
+        grid-template-areas:
+            "notes"
+            "plot"
+            "historyContent"
+            "plan"
+            "characters"
+            "worldContent"
+            "diary"
+            "nodeMaterials";
+    }
+}
