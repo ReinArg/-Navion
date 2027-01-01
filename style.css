@@ -3611,3 +3611,14 @@ details.spoiler[open] > .spoiler-content {
 @media (max-width: 700px) {
     .author-dashboard-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ===== Редактор карточек истории и устройства мира ===== */
+.world-card-editor { display:grid; grid-template-columns:minmax(150px,.8fr) minmax(0,2fr); gap:16px; align-items:start; }
+.world-card-list { display:grid; gap:7px; max-height:390px; overflow:auto; }
+.world-card-choice { padding:10px 12px; text-align:left; color:rgba(255,255,255,.8); background:rgba(5,14,21,.55); border:1px solid rgba(255,255,255,.16); border-radius:5px; cursor:pointer; font:inherit; font-size:12px; }
+.world-card-choice:hover,.world-card-choice.is-active { color:#fff0cf; border-color:rgba(215,189,136,.65); background:rgba(125,100,58,.22); }
+.world-card-form { display:grid; gap:12px; }
+.world-card-form label { display:grid; gap:6px; color:rgba(255,255,255,.8); font-size:12px; }
+.world-card-form input,.world-card-form textarea { width:100%; min-width:0; padding:10px 11px; color:#f0eadc; background:rgba(5,14,21,.68); border:1px solid rgba(255,255,255,.2); border-radius:5px; font:inherit; font-size:13px; }
+.world-card-form textarea { resize:vertical; line-height:1.55; }
+@media(max-width:700px){.world-card-editor{grid-template-columns:1fr}.world-card-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:220px}}
