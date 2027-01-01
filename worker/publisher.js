@@ -87,6 +87,43 @@ export default {
     if (url.pathname === "/logout" && request.method === "POST") {
       return json({ok:true},200,{...headers,"set-cookie":"navion_session=; HttpOnly; Secure; SameSite=None; Path=/; Max-Age=0"});
     }
+    if (url.pathname === "/world-cards" && request.method === "GET") {
+      const path = "data/world-cards.json";
+      const response = await fetch("https://api.github.com/repos/" + env.GITHUB_OWNER + "/" + env.GITHUB_REPO + "/contents/" + path + "?ref=" + encodeURIComponent(env.GITHUB_BRANCH || "main"), {
+        headers: { authorization: "Bearer " + env.GITHUB_TOKEN, accept: "application/vnd.github+json", "x-github-api-version":"2022-11-28", "user-agent":"Navion-Character-Publisher" }
+      });
+      if (!response.ok) return json({error:"Не удалось загрузить карточки истории и мира."},502,headers);
+      const file = await response.json();
+      const decoded = atob(file.content.replace(/\\s/g, ""));
+      const bytes = Uint8Array.from(decoded, c => c.charCodeAt(0));
+      return new Response(new TextDecoder().decode(bytes), {status:200,headers:{...headers,"content-type":"application/json; charset=utf-8"}});
+    }
+    if (url.pathname === "/world-cards" && request.method === "POST") {
+      if (!await validSession(request,env)) return json({error:"Требуется повторный вход для публикации."},401,headers);
+      const body = await request.json().catch(()=>null);
+      if (!body || !Array.isArray(body.eras) || !Array.isArray(body.worlds) || body.eras.length > 100 || body.worlds.length > 100) {
+        return json({error:"Некорректный список карточек."},400,headers);
+      }
+      const allowedPages = new Set(["", ...Array.from({length:7},(_,i)=>"era-"+String(i+1).padStart(2,"0")+".html"), "magic.html","curses.html","souls.html","chaos.html","darkness.html","divinity.html"]);
+      for (const list of [body.eras,body.worlds]) {
+        const ids = new Set();
+        for (const item of list) {
+          if (!item || !/^[a-z0-9-]{1,80}$/.test(item.id || "") || ids.has(item.id) ||
+              typeof item.title !== "string" || !item.title.trim() || item.title.length > 100 ||
+              typeof item.description !== "string" || item.description.length > 2500 ||
+              typeof item.page !== "string" || !allowedPages.has(item.page)) {
+            return json({error:"Проверьте идентификаторы, названия, описания и ссылки карточек."},400,headers);
+          }
+          ids.add(item.id);
+        }
+      }
+      try {
+        await githubPut(env,"data/world-cards.json",utf8(JSON.stringify(body,null,2)+"\\n"),"Publish history and world cards");
+        return json({ok:true,eras:body.eras.length,worlds:body.worlds.length},200,headers);
+      } catch (error) {
+        return json({error:String(error.message || error)},502,headers);
+      }
+    }
     if (url.pathname === "/site-content" && request.method === "GET") {
       const path = "data/site-content.json";
       const response = await fetch("https://api.github.com/repos/" + env.GITHUB_OWNER + "/" + env.GITHUB_REPO + "/contents/" + path + "?ref=" + encodeURIComponent(env.GITHUB_BRANCH || "main"), {
