@@ -429,6 +429,16 @@
 
 <script>
     (() => {
+        document.querySelectorAll(".portal-back, .portal-logo").forEach(link => {
+            link.addEventListener("click", event => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                const tab = window.top;
+                tab.close();
+                // Directly opened tabs may not be script-closable.
+                setTimeout(() => { window.location.href = link.href; }, 150);
+            });
+        });
         const backdrop = document.getElementById("portalWindowBackdrop");
         const closeButton = document.getElementById("portalWindowClose");
         const kicker = document.getElementById("portalWindowKicker");
