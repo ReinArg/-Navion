@@ -248,6 +248,11 @@
                     <span class="author-card-title">Материалы узла</span>
                     <span class="author-card-description">Добавление и управление вкладками в разделах узла.</span>
                 </button>
+                <button type="button" class="author-tab" data-author-tab="chapters" aria-selected="false">
+                    <span class="author-card-kicker">БИБЛИОТЕКА</span>
+                    <span class="author-card-title">Главы</span>
+                    <span class="author-card-description">Создание и редактирование глав.</span>
+                </button>
                 <button type="button" class="author-tab author-tab-center" data-author-tab="characters" aria-selected="false">
                     <span class="author-card-kicker">ДОСЬЕ</span>
                     <span class="author-card-title">Карты персонажей</span>
@@ -357,6 +362,10 @@
         </form>
     </div>
 </section>
+                <section class="author-tab-panel" data-author-panel="chapters" hidden>
+                    <h3>Редактор глав</h3>
+                    <div id="chapterEditor"></div>
+                </section>
                 <section class="author-tab-panel" data-author-panel="characters" hidden>
                     <h3>Карты персонажей</h3>
                     <p class="character-editor-note">Выберите существующую карту или создайте новую. Поля расположены так же, как в готовом досье персонажа.</p>
@@ -1090,6 +1099,7 @@ initializeAuthorEditors();
 
 </script>
 <script src="characters.js"></script>
+<script src="chapter-editor.js"></script>
 <script src="world-cards.js"></script>
 </body>
 </html>
