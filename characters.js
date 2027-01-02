@@ -163,7 +163,7 @@ function initializeCharacterEditor() {
         event.preventDefault();
         const person=characters.find(p=>p.id===activeId);
         if(!person)return;
-        fields.forEach(key=>person[key]=form.elements[key].value.trim());
+        const previousPosition = Number(person.position);
         const positionInput = form.elements.position;
         const position = Number(positionInput.value);
         if (!Number.isInteger(position) || position < 1) {
@@ -171,6 +171,9 @@ function initializeCharacterEditor() {
             positionInput.focus();
             return;
         }
+        fields.filter(key=>key!=="position").forEach(key=>person[key]=form.elements[key].value.trim());
+        const occupied = characters.find(p=>p!==person && Number(p.position)===position);
+        if(occupied) occupied.position=previousPosition;
         person.position = position;
         if(!person.id || person.id.startsWith("new-character-")){
             const transliteration={"а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"e","ж":"zh","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"h","ц":"ts","ч":"ch","ш":"sh","щ":"shch","ъ":"","ы":"y","ь":"","э":"e","ю":"yu","я":"ya"};
