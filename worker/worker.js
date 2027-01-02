@@ -215,6 +215,8 @@ export default {
     if (body.characters.length > 300 || body.media.length > 12) return json({error:"Слишком много объектов в одной публикации."},413,headers);
     const ids = new Set();
     for (const p of body.characters) {
+      if (!p || !Number.isSafeInteger(Number(p.position)) || Number(p.position)<1) return json({error:"Некорректный порядковый номер персонажа."},400,headers);
+      p.position=Number(p.position);
       if (!p || !/^[a-z0-9-]{1,60}$/.test(p.id || "") || ids.has(p.id) || typeof p.name !== "string" || typeof p.page !== "string") {
         return json({error:"Проверьте идентификаторы, имена и страницы персонажей."},400,headers);
       }
